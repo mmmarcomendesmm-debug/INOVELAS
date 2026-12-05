@@ -1,0 +1,12 @@
+# Use junto ao docker-compose.yml quando o Caddy existente roda em Docker.
+services:
+  web:
+    networks:
+      interna: {}
+      proxy_caddy:
+        aliases:
+          - inovelas-web
+networks:
+  proxy_caddy:
+    external: true
+    name: ${CADDY_NETWORK:-inov_interna}

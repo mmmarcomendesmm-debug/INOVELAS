@@ -1,0 +1,22 @@
+{
+  "competencia": "2026-08",
+  "selecionadas": 1917,
+  "revisao": 123,
+  "cnpjs_validos": 2040,
+  "por_categoria": {
+    "Transportes e logística": 105,
+    "Comércio e varejo": 806,
+    "Educação e capacitação": 78,
+    "Cuidados pessoais e outros serviços": 239,
+    "Alimentação e hospedagem": 310,
+    "Serviços administrativos": 100,
+    "Indústria e fabricação": 179,
+    "Construção e reformas": 18,
+    "Serviços profissionais": 63,
+    "Agropecuária e pesca": 4,
+    "Tecnologia e comunicação": 7,
+    "Energia e saneamento": 4,
+    "Cultura, esporte e lazer": 3,
+    "Saúde e assistência": 1
+  }
+}

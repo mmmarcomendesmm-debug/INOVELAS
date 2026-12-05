@@ -1,8 +1,14 @@
-node_modules/
-build/
-dist/
-coverage/
-.DS_Store
-*.log
-.env*
+# IMPORTANTE: não publicar contatos pessoais e CNPJs da planilha em repositório público.
+private/
+.env
+.env.*
 !.env.example
+**/node_modules/
+**/dist/
+**/bin/
+**/obj/
+**/uploads/
+*.log
+backups/
+
+*.tsbuildinfo

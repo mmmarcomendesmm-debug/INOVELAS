@@ -1,0 +1,57 @@
+name: inovelas
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina_no_env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-inovelas}
+      MYSQL_USER: ${MYSQL_USER:-inovelas_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?defina_no_env}
+    volumes:
+      - db_data:/var/lib/mysql
+    networks: [interna]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 10s
+      retries: 15
+      timeout: 5s
+      start_period: 25s
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci"]
+  api:
+    build: ./api
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Default: Server=db;Port=3306;Database=${MYSQL_DATABASE:-inovelas};User=${MYSQL_USER:-inovelas_app};Password=${MYSQL_PASSWORD:?defina_no_env};AllowPublicKeyRetrieval=True;SslMode=None
+      Jwt__Key: ${JWT_KEY:?defina_no_env}
+      Admin__Email: ${ADMIN_EMAIL:?defina_no_env}
+      Admin__Password: ${ADMIN_PASSWORD:?defina_no_env}
+      MercadoPago__AccessToken: ${MERCADO_PAGO_ACCESS_TOKEN:-}
+      MercadoPago__WebhookUrl: ${MERCADO_PAGO_WEBHOOK_URL:-}
+      Frontend__Origin: ${FRONTEND_ORIGIN:-http://localhost:5173}
+    volumes:
+      - ./private/empresas_importacao.json:/app/Data/empresas_importacao.json:ro
+      - uploaded_images:/app/uploads
+    networks: [interna]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/8080' >/dev/null 2>&1"]
+      interval: 25s
+      timeout: 5s
+      retries: 4
+      start_period: 60s
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on: [api]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-18087}:80"
+    networks: [interna]
+volumes:
+  db_data:
+  uploaded_images:
+networks:
+  interna:
+    driver: bridge

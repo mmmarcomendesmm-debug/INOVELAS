@@ -1,0 +1,12 @@
+.git
+private
+.env
+.env.*
+**/node_modules
+**/dist
+**/bin
+**/obj
+**/uploads
+**/*.tsbuildinfo
+backups
+*.log

@@ -1,0 +1,18 @@
+# OPÇÃO A (preferencial): o Caddy existente roda em um contêiner e está na
+# rede Docker 'inov_interna'. Suba com deploy/docker-compose.caddy.yml e
+# substitua o domínio abaixo pelo seu DNS válido:
+#
+# inovelas.criebarcarena.com {
+#     encode gzip zstd
+#     reverse_proxy inovelas-web:80
+# }
+#
+# OPÇÃO B: Caddy instalado diretamente no host (não em Docker), web escuta
+# somente no loopback da VPS:
+#
+# inovelas.criebarcarena.com {
+#     encode gzip zstd
+#     reverse_proxy 127.0.0.1:18087
+# }
+#
+# NUNCA sobrescrever o Caddyfile existente: acrescentar somente um bloco.
