@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 import uuid
 import io
+from concurrent.futures import ThreadPoolExecutor
 
 
 class Client:
@@ -70,7 +71,7 @@ def main():
     public = Client(args.base_url)
     health = public.call('/api/health')
     cfg = public.call('/api/config')
-    assert health['status'] == 'ok' and health['version'] == '3.0.0', health
+    assert health['status'] == 'ok' and health['version'] == '3.0.1', health
     assert cfg.get('demoEnabled'), 'As verificações exigem demonstração habilitada.'
     report = {'url': args.base_url, 'checkedAt': dt.datetime.now(dt.timezone.utc).isoformat(),
               'health': health, 'config': cfg, 'checks': [], 'accounts': [], 'companies': []}
@@ -120,13 +121,24 @@ def main():
 
     if args.write_demo:
         listing = next(x for x in public.call(f'/api/companies/{company_id}/listings') if x['kind'] == 'service')
+        # Select an unused future half-hour so reruns do not fail on a previous
+        # test appointment. Existing demonstration records remain untouched.
+        existing = seller.call(f'/api/appointments?companyId={company_id}')
+        used = {dt.datetime.fromisoformat(x['scheduledAt'].replace('Z', '+00:00')).replace(tzinfo=dt.timezone.utc)
+                for x in existing if x['status'] in ['confirmed', 'in_progress']}
         scheduled = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=21)).replace(hour=16, minute=0, second=0, microsecond=0)
+        while scheduled in used:
+            scheduled += dt.timedelta(minutes=30)
         checkout = {'listingId': listing['id'], 'quantity': 1, 'paymentMethod': 'demo',
                     'scheduledAt': scheduled.isoformat(), 'notes': 'Verificação funcional V3 - contratação fictícia, sem transferência financeira.'}
         booking = buyer.call('/api/checkout', 'POST', checkout)
         order_id = booking['orderId']; appointment_id = booking['appointmentId']
         assert booking['total'] == listing['price'], booking
         report['testOrderId'] = order_id; report['testAppointmentId'] = appointment_id
+        buyer.call('/api/appointments', 'POST', {'companyId':company_id, 'listingId':listing['id'],
+                   'scheduledAt':scheduled.isoformat()}, expected=(400,))
+        seller.call('/api/seller/listings', 'POST', {'companyId':company_id, 'name':'Oferta inválida de teste',
+                    'kind':'service', 'price':10, 'imageUrl':'javascript:alert(1)'}, expected=(400,))
         seller.call(f'/api/seller/orders/{order_id}/offline-payment', 'PUT', {}, expected=(400,))
         buyer.call(f'/api/seller/orders/{order_id}/offline-payment', 'PUT', {}, expected=(403,))
         buyer.call(f'/api/orders/{order_id}/simulate-payment', 'POST', {})
@@ -160,9 +172,47 @@ def main():
         order = buyer.call(f'/api/orders/{order_id}')
         assert order.get('paidAt') and order['paymentEvidenceStatus'] == 'confirmed'
         buyer.call(f'/api/orders/{order_id}/simulate-payment', 'POST', {}, expected=(400,))
+        buyer.call(f'/api/appointments/{appointment_id}/cancel', 'PUT', {}, expected=(400,))
         seller.call(f'/api/seller/appointments/{appointment_id}/status', 'PUT', {'status':'confirmed'})
         other_buyer.call('/api/checkout', 'POST', checkout, expected=(409,))
         checked('Confirmação pela responsável e bloqueio de horário já confirmado')
+        seller.call(f'/api/seller/appointments/{appointment_id}/status', 'PUT', {'status':'in_progress'})
+        seller.call(f'/api/seller/appointments/{appointment_id}/status', 'PUT', {'status':'completed'})
+        seller.call(f'/api/seller/orders/{order_id}/status', 'PUT', {'status':'fulfilled'})
+        checked('Atendimento e pedido concluídos após recebimento confirmado')
+
+        # Two requests may target the same time, but only one may be accepted.
+        race_scheduled = scheduled + dt.timedelta(days=1)
+        while race_scheduled in used:
+            race_scheduled += dt.timedelta(minutes=30)
+        race_checkout = {**checkout, 'scheduledAt':race_scheduled.isoformat(),
+                         'notes':'Verificação concorrente V3 - solicitações fictícias'}
+        first = buyer.call('/api/checkout', 'POST', race_checkout)
+        second = other_buyer.call('/api/checkout', 'POST', race_checkout)
+        def confirm(candidate):
+            # Separate client per request, reusing the already authenticated token.
+            concurrent = Client(args.base_url); concurrent.token = seller.token
+            result = concurrent.call(f"/api/seller/appointments/{candidate['appointmentId']}/status",
+                                     'PUT', {'status':'confirmed'}, expected=(200,409))
+            return candidate, 'error' not in result
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            attempts = list(pool.map(confirm, [first,second]))
+        assert sum(accepted for _,accepted in attempts) == 1, attempts
+        for candidate, accepted in attempts:
+            if accepted:
+                seller.call(f"/api/seller/appointments/{candidate['appointmentId']}/status", 'PUT', {'status':'in_progress'})
+                seller.call(f"/api/seller/appointments/{candidate['appointmentId']}/status", 'PUT', {'status':'completed'}, expected=(400,))
+                owner = buyer if candidate['orderId'] == first['orderId'] else other_buyer
+                owner.call(f"/api/orders/{candidate['orderId']}/simulate-payment", 'POST', {})
+                seller.call(f"/api/seller/orders/{candidate['orderId']}/offline-payment", 'PUT', {})
+                seller.call(f"/api/seller/appointments/{candidate['appointmentId']}/status", 'PUT', {'status':'completed'})
+                seller.call(f"/api/seller/orders/{candidate['orderId']}/status", 'PUT', {'status':'fulfilled'})
+            else:
+                seller.call(f"/api/seller/appointments/{candidate['appointmentId']}/status", 'PUT', {'status':'rejected'})
+                owner = buyer if candidate['orderId'] == first['orderId'] else other_buyer
+                owner.call(f"/api/orders/{candidate['orderId']}/simulate-payment", 'POST', {}, expected=(400,))
+                seller.call(f"/api/seller/appointments/{candidate['appointmentId']}/status", 'PUT', {'status':'confirmed'}, expected=(400,))
+        checked('Concorrência de agenda: só um aceite, conclusão sem pagamento e reativação após recusa bloqueadas')
         conversation = buyer.call('/api/conversations', 'POST', {'companyId':company_id})
         conv_id = conversation.get('id') or conversation.get('conversationId')
         buyer.call(f'/api/conversations/{conv_id}/messages', 'POST', {'body':'Mensagem fictícia de verificação: contratação demonstrativa concluída.'})

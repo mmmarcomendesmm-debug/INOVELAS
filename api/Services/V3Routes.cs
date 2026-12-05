@@ -50,12 +50,12 @@ public static class V3Routes {
    var item=await db.Portfolio.FindAsync(id);if(item==null)return Results.NotFound();var company=await db.Companies.FindAsync(item.CompanyId);if(company==null||!Security.Owns(user,company))return Results.Forbid();
    db.Portfolio.Remove(item);await db.SaveChangesAsync();return Results.NoContent();
   });
-  auth.MapPost("/uploads/image",async(HttpRequest request,ClaimsPrincipal user)=>await UploadMedia(request,user,uploadRoot,false)).DisableAntiforgery().RequireRateLimiting("public");
-  auth.MapPost("/uploads/media",async(HttpRequest request,ClaimsPrincipal user)=>await UploadMedia(request,user,uploadRoot,true)).DisableAntiforgery().RequireRateLimiting("public");
+  auth.MapPost("/uploads/image",async(HttpRequest request,ClaimsPrincipal user,AppDb db)=>await UploadMedia(request,user,db,uploadRoot,false)).DisableAntiforgery().RequireRateLimiting("public");
+  auth.MapPost("/uploads/media",async(HttpRequest request,ClaimsPrincipal user,AppDb db)=>await UploadMedia(request,user,db,uploadRoot,true)).DisableAntiforgery().RequireRateLimiting("public");
 
   auth.MapPost("/orders/{id:guid}/simulate-payment",async(Guid id,ClaimsPrincipal user,AppDb db,IConfiguration cfg)=>{
    if(!DemoData.Enabled(cfg))return Results.NotFound();
-   await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+   await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
    await LockOrderAsync(db,id);
    var order=await db.Orders.FirstOrDefaultAsync(x=>x.Id==id);if(order==null)return Results.NotFound();if(order.BuyerId!=user.UserId())return Results.Forbid();
    var company=await db.Companies.FindAsync(order.CompanyId);
@@ -74,7 +74,7 @@ public static class V3Routes {
    var form=await request.ReadFormAsync();var file=form.Files.GetFile("file");
    if(file==null||file.Length is <1 or >5*1024*1024)return Results.BadRequest(new{error="Comprovante deve ter até 5 MB"});
    var info=await InspectAsync(file,false,true);if(info==null)return Results.BadRequest(new{error="Comprovante deve ser PDF, JPG, PNG ou WebP válido"});
-   await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+   await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
    await LockOrderAsync(db,id);
    var order=await db.Orders.FirstOrDefaultAsync(x=>x.Id==id);if(order==null)return Results.NotFound();if(order.BuyerId!=user.UserId())return Results.Forbid();
    if(order.PaymentMethod!="demo"&&order.PaymentMethod!="offline")return Results.BadRequest(new{error="Pagamentos PIX integrados são conciliados diretamente com o provedor"});
@@ -96,8 +96,26 @@ public static class V3Routes {
   });
  }
  public static Task LockCompanyAsync(AppDb db,Guid id)=>LockRowAsync(db,"Companies",id);
- public static Task LockOrderAsync(AppDb db,Guid id)=>LockRowAsync(db,"Orders",id);
- public static Task LockListingAsync(AppDb db,Guid id)=>LockRowAsync(db,"Listings",id);
+ public static async Task LockOrderAsync(AppDb db,Guid id) {
+  var companyId=await db.Orders.AsNoTracking().Where(x=>x.Id==id).Select(x=>x.CompanyId).FirstOrDefaultAsync();
+  if(companyId!=Guid.Empty)await LockCompanyAsync(db,companyId);
+  await LockRowAsync(db,"Orders",id);
+ }
+ public static async Task LockListingAsync(AppDb db,Guid id) {
+  var companyId=await db.Listings.AsNoTracking().Where(x=>x.Id==id).Select(x=>x.CompanyId).FirstOrDefaultAsync();
+  if(companyId!=Guid.Empty)await LockCompanyAsync(db,companyId);
+  await LockRowAsync(db,"Listings",id);
+ }
+ public static async Task LockAppointmentAsync(AppDb db,Guid id) {
+  var item=await db.Appointments.AsNoTracking().Where(x=>x.Id==id).Select(x=>new{x.CompanyId,x.OrderId}).FirstOrDefaultAsync();
+  if(item==null)return;
+  // All checkout, receipt, payment and cancellation operations take locks in the
+  // same order: company, order/listing, appointment. ReadCommitted releases the
+  // initial lookup lock before taking the company lock, avoiding lock inversion.
+  await LockCompanyAsync(db,item.CompanyId);
+  if(item.OrderId.HasValue)await LockRowAsync(db,"Orders",item.OrderId.Value);
+  await LockRowAsync(db,"Appointments",id);
+ }
  private static async Task LockRowAsync(AppDb db,string table,Guid id) {
   // Table is selected only by the fixed wrappers above; ID is always parameterized.
   await using var command=db.Database.GetDbConnection().CreateCommand();
@@ -108,12 +126,12 @@ public static class V3Routes {
  }
  private static bool CanSubmitReceipt(CustomerOrder order)=>order.PaidAt==null&&(order.Status=="pending"||order.Status=="confirmed");
  private static bool ValidPortfolio(PortfolioInput input)=>!string.IsNullOrWhiteSpace(input.Title)&&input.Title.Trim().Length is >=2 and <=200&&(input.Description?.Length??0)<=4000&&new[]{"image","video"}.Contains(input.MediaType)&&!string.IsNullOrWhiteSpace(input.MediaUrl)&&SafeMediaUrl(input.MediaUrl);
- private static async Task<IResult> UploadMedia(HttpRequest request,ClaimsPrincipal user,string uploadRoot,bool allowVideo) {
+ private static async Task<IResult> UploadMedia(HttpRequest request,ClaimsPrincipal user,AppDb db,string uploadRoot,bool allowVideo) {
   if(!request.HasFormContentType)return Results.BadRequest(new{error="Selecione um arquivo"});
   var form=await request.ReadFormAsync();var file=form.Files.GetFile("file");
   if(file==null||file.Length<1||file.Length>(allowVideo?30:5)*1024*1024)return Results.BadRequest(new{error="Imagem até 5 MB; vídeo até 30 MB"});
   var info=await InspectAsync(file,allowVideo,false);if(info==null)return Results.BadRequest(new{error=allowVideo?"Envie JPG, PNG, WebP, MP4 ou WebM válido":"Envie uma imagem JPG, PNG ou WebP válida"});
-  if(info.Value.MediaType=="video"&&!user.IsInRole("entrepreneur")&&!user.IsAdmin())return Results.Forbid();
+  if(info.Value.MediaType=="video"&&!user.IsInRole("entrepreneur")&&!user.IsAdmin()&&!await db.Companies.AnyAsync(c=>c.OwnerId==user.UserId()))return Results.Forbid();
   if(info.Value.MediaType=="image"&&file.Length>5*1024*1024)return Results.BadRequest(new{error="Imagem deve ter no máximo 5 MB"});
   var filename=Guid.NewGuid().ToString("N")+info.Value.Extension;
   await using(var stream=File.Create(Path.Combine(uploadRoot,filename)))await file.CopyToAsync(stream);

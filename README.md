@@ -1,14 +1,16 @@
 # INOV ELAS — plataforma integral React + ASP.NET Core 8 + MySQL
 
-## Versão atual para testes: 3.0.0
+## Código atual: V3.0.1 para demonstração
 
 A V3 acrescenta 21 acessos demonstrativos, dez negócios gerenciados por mulheres, cinquenta profissionais com fotos ilustrativas, cinquenta ofertas e portfólios, gestão de equipes e familiares, uploads de vídeo e comprovantes privados. Consulte o [manual completo de demonstração](docs/GUIA_DEMONSTRACAO_V3.md), com todos os logins e o roteiro de contratação.
+
+**Publicação e verificação:** este repositório contém o código V3.0.1. A última versão verificada no endereço de testes, antes da publicação desta revisão, é a V2.0.1. A presença do código, dos comandos abaixo e do roteiro no manual não declara que a V3 já foi publicada ou aprovada em teste funcional. A versão efetivamente em execução deve ser conferida em `/api/health` após o deploy.
 
 A demonstração é habilitada por `App__Environment=testes` ou `Demo__Enabled=true`. O seed é versionado e não sobrescreve os registros existentes. As contas de teste usam senha igual ao login: `admin`, `prestadora1` a `prestadora10` e `usuario1` a `usuario10`. Mesmo `admin/admin` só administra os dados fictícios. O administrador original permanece separado. Ao desabilitar a demonstração, seus registros deixam de aparecer e seus logins deixam de funcionar.
 
 O pagamento demonstrativo não movimenta dinheiro: o cliente simula ou anexa um comprovante, que permanece aguardando conferência até a responsável confirmar. O aceite do horário é uma ação separada. Comprovantes ficam fora da pasta pública e exigem autenticação e autorização do pedido para download. Fotos aceitam até 5 MiB, vídeos MP4/WebM até 30 MiB e comprovantes PDF/JPG/PNG/WebP até 5 MiB.
 
-Verificação HTTP da V3: `python3 scripts/check_demo_v3.py --base-url https://inovelas-testes.up.railway.app --all-logins`. A opção `--write-demo` também cria uma contratação fictícia identificada como verificação e testa mensagens, comprovante, confirmação e proteção do horário; ela nunca chama o gateway real.
+Roteiro de verificação HTTP, para executar depois que o ambiente estiver com a V3: `python3 scripts/check_demo_v3.py --base-url https://inovelas-testes.up.railway.app --all-logins`. A opção `--write-demo` também cria uma contratação fictícia identificada como verificação e testa mensagens, comprovante, confirmação e proteção do horário; ela nunca chama o gateway real. O resultado dessa execução deve ser guardado como evidência, sem confundir a existência do script com a conclusão dos testes.
 
 Fonte anterior: pacote V2 entregue em 30/11/2026 e revisão 2.0.1 publicada no Railway. Consulte [a configuração original do Railway](docs/RAILWAY_V2.md). As instruções de VPS e os números da planilha abaixo são referências históricas da entrega V2.
 
@@ -27,9 +29,11 @@ A V3 inclui o conjunto fictício descrito acima. Os números de 2.040 registros 
 - **Agendamentos:** solicitação de horário, confirmação, início, conclusão, recusa.
 - **Mensagens:** conversas privadas de cliente com empresa verificada.
 - **Comunidade:** posts, comentários, curtidas e avaliações vinculadas à contratação.
-- **Administração:** revisão de 123 nomes, aprovação de vínculos, consulta de CNPJ, exportação CSV e indicadores.
+- **Administração:** revisão de cadastros, aprovação de vínculos, consulta de CNPJ, exportação CSV e indicadores. Os 123 registros mencionados na entrega V2 pertencem à base histórica, não ao conjunto fictício V3.
 
-## Dados importados da planilha (competência 08/2026)
+## Referência histórica: planilha da V2 (competência 08/2026)
+
+Os totais desta seção descrevem o arquivo tratado na entrega V2. A planilha e o JSON empresarial privado não acompanham o repositório público. Estes números não são a contagem do ambiente de demonstração V3 e não comprovam importação no servidor atual.
 
 | Conjunto | Empresas | Publicação inicial |
 |---|---:|---|
@@ -49,9 +53,11 @@ A V3 inclui o conjunto fictício descrito acima. Os números de 2.040 registros 
 ```text
 api/                   API C# .NET 8 (ASP.NET Core / Entity Framework Core / Pomelo)
   Models/Entities.cs    modelo de dados e índices
-  Services/             segurança, importação, pagamentos
-  Data/                 resumo sem dados pessoais
+  Services/             segurança, importação, pagamentos e seed V3
+  Data/                 resumo histórico e demo-v3.json com dados fictícios
 frontend/               React 19 + TypeScript + Vite + Arial, site adaptado a celulares
+  public/demo/          retratos e portfólios ilustrativos locais, com fontes
+docs/                   manuais V3 e referências históricas V2
 deploy/                 guia de proxy Caddy e instalação em VPS
 scripts/                preparar planilha e backup do MySQL
 private/                dados pessoais em JSON (NÃO COMITAR OU PUBLICAR)
@@ -59,7 +65,9 @@ docker-compose.yml      3 serviços: db, api, web
 .env.example            modelo de configuração; nunca use senhas de exemplo
 ```
 
-## Publicar na VPS Hostinger (Docker existente)
+## Referência de instalação em VPS Hostinger (entrega V2)
+
+As instruções a seguir registram o cenário da VPS e do pacote privado V2. O endereço de testes deste projeto usa Railway. Para esse ambiente, consulte [RAILWAY_V2.md](docs/RAILWAY_V2.md) e adapte a configuração à V3. Não é necessário importar a planilha histórica para usar as contas demonstrativas.
 
 1. Copie o diretório do ZIP para a VPS (ex.: `/opt/inovelas`). **Não** suba `private/` para um GitHub público.
 2. Crie `.env` com `cp .env.example .env` e altere senhas fortes (MySQL root, MySQL app, admin, JWT) e o domínio real.
@@ -94,7 +102,7 @@ O script `scripts/preparar_base.py` tem origem em arquivos intermediários JSON 
 
 ### Pagamentos combinados
 
-No painel de pedidos, a empreendedora usa **Registrar pagamento recebido** somente após confirmar a transferência, dinheiro ou outra forma de recebimento fora do sistema. A API grava `PaidAt` e `PaymentConfirmedBy`, e o faturamento utiliza exclusivamente pedidos efetivamente registrados como pagos. Para PIX, essa ação não é permitida: a API deve consultar o provedor de pagamentos.
+Na V3, o cliente envia um comprovante privado e a empreendedora usa **Confirmar recebimento** no painel de pedidos somente após conferir o recebimento fora do sistema. Nos negócios fictícios, a ação se chama **Confirmar pagamento simulado** e não declara uma transferência real. A confirmação exige um comprovante enviado. A API grava `PaidAt` e `PaymentConfirmedBy`, e o painel utiliza os pedidos com pagamento registrado. Para PIX integrado, a API consulta o provedor de pagamentos e não aceita essa confirmação manual.
 
 ### Atenção à rede do Caddy já instalado
 
@@ -104,19 +112,21 @@ Na VPS com Caddy em contêiner (`inov-web-1`, rede `inov_interna`), **não utili
 
 O cadastro registra a data da ciência dos termos e a moderação registra quem aprovou a empresa ou o vínculo. A aplicação, por si só, **não constitui parecer de conformidade com a LGPD**: antes de oferecer o serviço ao público, a operadora precisa publicar uma política de privacidade e termos jurídicos oficiais, definir canal de atendimento ao titular, prazo de retenção e rotina de resposta a incidentes. Também deve revisar os dados cuja origem é a seleção de nomes, e cumprir as obrigações de segurança e informação.
 
-## Versão 2.0 — interface e fluxos do MVP do GitHub
+## Histórico da entrega V2.0 — interface e fluxos do MVP
 
-Esta revisão foi feita tendo como referência o repositório `mmmarcomendesmm-debug/INOVELAS` (telas `ExploreView`, `ProfileView`, `BookingView`, `CalendarView`, `CheckoutView`, `DashboardView`, `Sidebar` e `ReviewsView`). A tela de apresentação foi mantida e os fluxos foram integrados à API ASP.NET Core/MySQL: não há vendas, notas ou usuários fictícios.
+Esta seção preserva as decisões e os limites documentados na entrega V2.0. Ela não descreve o estado da V3 nem o resultado de sua publicação.
+
+A V2 foi feita tendo como referência o repositório `mmmarcomendesmm-debug/INOVELAS` (telas `ExploreView`, `ProfileView`, `BookingView`, `CalendarView`, `CheckoutView`, `DashboardView`, `Sidebar` e `ReviewsView`). A tela de apresentação foi mantida e os fluxos foram integrados à API ASP.NET Core/MySQL. Naquele pacote, não havia vendas, notas ou usuários fictícios inseridos para demonstração. A V3 acrescentou explicitamente o conjunto fictício descrito no início deste documento.
 
 - Seletor explícito dos **dois módulos** (Solicitante / Prestadora), navegação própria e home da solicitante.
 - Vitrine com cartões de foto, CNAE, avaliação de clientes reais, preço de partida quando há oferta, favoritos com persistência MySQL, perfil com portfólio e notas.
 - Modal de contratação por etapas (serviço/produto → data/horário no caso de serviço → pagamento → recibo), pedido e agendamento criados **na mesma transação** em `/api/checkout`.
 - Agenda mensal dinâmica para as duas partes; prestadora confirma/recusa/inicia/conclui; cliente pode cancelar **solicitação ainda não confirmada e não paga**. Lista de horários ocupados contém apenas agendamentos confirmados, sem expor clientes.
 - As conversas exibem o nome da empresa/cliente e a última mensagem. Painel de prestadora inclui consulta às avaliações reais.
-- A API de saúde retorna `version: "2.0.0"`.
+- Na entrega V2.0, a API de saúde retornava `version: "2.0.0"`. O código atual V3 retorna `version: "3.0.1"`; a resposta do servidor depende da versão publicada.
 
 **Documentação de aceitação e limitações:** `docs/GUIA_DE_HOMOLOGACAO_ATE_03_DE_DEZEMBRO.md`.
 
 **Antes de atualizar um MySQL existente:** faça backup. O bootstrap cria a tabela `CustomerFavorites` e, quando não existe, adiciona a coluna opcional `Appointments.OrderId`, sem apagar registros anteriores. Outras alterações de modelo futuras exigirão migrações controladas do EF Core.
 
-**Limite de verificação nesta entrega:** o frontend foi analisado sintaticamente como TSX e verificado com checagem estática de tipos sob declarações auxiliares, além da integridade dos arquivos. **Não houve compilação Docker/.NET nem execução do fluxo de pagamentos** porque esta máquina não possui SDK .NET/Docker nem pacotes npm acessíveis. É necessário realizar os testes reais antes da publicação, conforme o guia.
+**Registro histórico da verificação V2:** naquela entrega, o frontend foi analisado sintaticamente como TSX e verificado com checagem estática de tipos sob declarações auxiliares, além da integridade dos arquivos. Não houve compilação Docker/.NET nem execução do fluxo de pagamentos naquele ambiente, que não dispunha de SDK .NET/Docker ou pacotes npm acessíveis. Esse registro não deve ser usado como resultado de validação da V3. A publicação e os testes da V3 precisam de evidências próprias.

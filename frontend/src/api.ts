@@ -17,7 +17,7 @@ export async function api<T=unknown>(path:string,options:RequestInit={}):Promise
  let response:Response;
  try{response=await fetch(path,{...options,headers});}catch{throw new Error('Não foi possível conectar ao servidor. Verifique a conexão.');}
  if(!response.ok){let error='Falha na solicitação';try{const value=await response.json();error=value.error||value.title||value.message||error;}catch{}
-  if(response.status===401){if(path==='/api/auth/login')throw new Error('Login ou senha incorretos. Confira os dados de acesso.');clearToken();throw new Error('Sua sessão expirou. Faça login novamente.');}
+  if(response.status===401){if(path==='/api/auth/login')throw new Error('Login ou senha incorretos. Confira os dados de acesso.');if(token&&getToken()===token){clearToken();window.dispatchEvent(new Event('inovelas:session-expired'));}throw new Error('Sua sessão expirou. Faça login novamente.');}
   if(response.status===403)throw new Error('Operação não autorizada para esta conta.');
   throw new Error(error+' (HTTP '+response.status+')');
  }

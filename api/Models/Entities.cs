@@ -82,18 +82,21 @@ public class AppDb(DbContextOptions<AppDb> options,IConfiguration configuration,
   b.Entity<AppUser>().HasQueryFilter(x=>(DemoEnabled||!x.IsDemo)&&(!DemoOnly||x.IsDemo));
   b.Entity<Company>().HasQueryFilter(x=>(DemoEnabled||!x.IsDemo)&&(!DemoOnly||x.IsDemo));
   b.Entity<CustomerOrder>().HasQueryFilter(x=>(DemoEnabled||!x.IsDemo)&&(!DemoOnly||x.IsDemo));
-  b.Entity<Listing>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
-  b.Entity<StaffMember>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
-  b.Entity<PortfolioItem>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
-  b.Entity<Appointment>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
-  b.Entity<Conversation>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
-  b.Entity<ChatMessage>().HasQueryFilter(x=>!DemoOnly||Conversations.Any(c=>c.Id==x.ConversationId));
-  b.Entity<CompanyClaim>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
-  b.Entity<CustomerFavorite>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
-  b.Entity<CompanyReview>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
-  b.Entity<CommunityPost>().HasQueryFilter(x=>!DemoOnly||Users.Any(u=>u.Id==x.UserId&&u.IsDemo));
-  b.Entity<PostLike>().HasQueryFilter(x=>!DemoOnly||Posts.Any(p=>p.Id==x.PostId));
-  b.Entity<PostComment>().HasQueryFilter(x=>!DemoOnly||Posts.Any(p=>p.Id==x.PostId));
+  // Child records inherit company/account visibility even when demonstration is
+  // disabled again after a deployment. A stale demo ID must not expose its media,
+  // agenda, reviews or conversations through an otherwise public endpoint.
+  b.Entity<Listing>().HasQueryFilter(x=>Companies.Any(c=>c.Id==x.CompanyId));
+  b.Entity<StaffMember>().HasQueryFilter(x=>Companies.Any(c=>c.Id==x.CompanyId));
+  b.Entity<PortfolioItem>().HasQueryFilter(x=>Companies.Any(c=>c.Id==x.CompanyId));
+  b.Entity<Appointment>().HasQueryFilter(x=>Companies.Any(c=>c.Id==x.CompanyId));
+  b.Entity<Conversation>().HasQueryFilter(x=>Companies.Any(c=>c.Id==x.CompanyId));
+  b.Entity<ChatMessage>().HasQueryFilter(x=>Conversations.Any(c=>c.Id==x.ConversationId));
+  b.Entity<CompanyClaim>().HasQueryFilter(x=>Companies.Any(c=>c.Id==x.CompanyId));
+  b.Entity<CustomerFavorite>().HasQueryFilter(x=>Companies.Any(c=>c.Id==x.CompanyId));
+  b.Entity<CompanyReview>().HasQueryFilter(x=>Companies.Any(c=>c.Id==x.CompanyId));
+  b.Entity<CommunityPost>().HasQueryFilter(x=>Users.Any(u=>u.Id==x.UserId));
+  b.Entity<PostLike>().HasQueryFilter(x=>Posts.Any(p=>p.Id==x.PostId));
+  b.Entity<PostComment>().HasQueryFilter(x=>Posts.Any(p=>p.Id==x.PostId));
   b.Entity<AppUser>().HasIndex(x=>x.Username).IsUnique();b.Entity<AppUser>().Property(x=>x.Username).HasMaxLength(64);
   b.Entity<PortfolioItem>().HasIndex(x=>x.CompanyId);
 

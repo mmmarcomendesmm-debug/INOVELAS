@@ -9,6 +9,9 @@ public static class Bootstrap {
   for(var attempt=1;attempt<=15;attempt++){
    try{await db.Database.EnsureCreatedAsync();break;}catch(Exception) when(attempt<15){log.LogWarning("Banco ainda não disponível (tentativa {N})",attempt);await Task.Delay(TimeSpan.FromSeconds(3));}
   }
+  // Serialize schema evolution and seed across replicas. The connection remains
+  // open so this MySQL advisory lock also protects DDL's implicit commits.
+  await using var bootstrapLock=await V3Schema.LockBootstrapAsync(db);
   // Compatibilidade com um banco existente gerado pela versão anterior, sem apagar registros.
   // A entidade de Favoritos foi adicionada depois da implantação inicial.
   await db.Database.ExecuteSqlRawAsync(@"CREATE TABLE IF NOT EXISTS `CustomerFavorites` (
@@ -25,7 +28,7 @@ public static class Bootstrap {
   await V3Schema.EnsureAsync(db);
   var cfg=scope.ServiceProvider.GetRequiredService<IConfiguration>();
   string? adminMail=cfg["Admin:Email"]?.Trim().ToLowerInvariant(),adminPwd=cfg["Admin:Password"];
-  if(!string.IsNullOrWhiteSpace(adminMail)&&!string.IsNullOrWhiteSpace(adminPwd)&&!await db.Users.AnyAsync(x=>x.Email==adminMail)){
+  if(!string.IsNullOrWhiteSpace(adminMail)&&!string.IsNullOrWhiteSpace(adminPwd)&&!await db.Users.IgnoreQueryFilters().AnyAsync(x=>x.Email==adminMail)){
    if(adminPwd.Length<12) throw new InvalidOperationException("Senha inicial do admin deve ter ao menos 12 caracteres");
    db.Users.Add(new AppUser{Name="Administração INOV ELAS",Email=adminMail,PasswordHash=Security.Hash(adminPwd),Role="admin"});
    await db.SaveChangesAsync();log.LogInformation("Conta administradora inicial criada");

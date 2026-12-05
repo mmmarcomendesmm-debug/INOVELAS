@@ -15,8 +15,8 @@ public static class Security {
   var creds=new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key)),SecurityAlgorithms.HmacSha256);
   return new JwtSecurityTokenHandler().WriteToken(new JwtSecurityToken(issuer:"inovelas",audience:"inovelas-web",claims:claims,expires:DateTime.UtcNow.AddHours(12),signingCredentials:creds));
  }
- public static bool Owns(ClaimsPrincipal u,Company company)=>u.IsAdmin()||(company.OwnerId!=null && company.OwnerId==u.UserId());
- public static string Digits(string? input)=>new string((input??"").Where(char.IsDigit).ToArray());
+ public static bool Owns(ClaimsPrincipal u,Company company)=>(u.FindFirstValue("is_demo")!="true"||company.IsDemo)&&(u.IsAdmin()||(company.OwnerId!=null && company.OwnerId==u.UserId()));
+ public static string Digits(string? input)=>new string((input??"").Where(char.IsAsciiDigit).ToArray());
  public static object PublicCompany(Company c,double ratingAverage=0,int reviewCount=0,int listingCount=0,decimal? fromPrice=null)=>new{
   c.Id,c.Name,c.OperatorName,c.IsDemo,c.Cnae,c.Activity,c.Category,c.Region,c.Neighborhood,c.City,c.State,c.Description,c.ImageUrl,c.OwnerStatus,
   ratingAverage,reviewCount,listingCount,fromPrice,

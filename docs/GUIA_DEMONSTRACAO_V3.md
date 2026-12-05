@@ -1,6 +1,6 @@
 # INOV ELAS - Manual de demonstração V3
 
-**Versão:** 3.0.0. **Ambiente:** testes. **Base:** dezembro de 2026.
+**Versão:** 3.0.1. **Ambiente:** testes. **Base:** dezembro de 2026.
 
 **Endereço:** [https://inovelas-testes.up.railway.app](https://inovelas-testes.up.railway.app)
 
@@ -10,7 +10,7 @@ A mulher é a responsável pelo negócio e gerencia uma equipe de mulheres e hom
 
 **DEMONSTRAÇÃO:** pessoas, negócios, equipes, vínculos, portfólios, valores e transações são fictícios. As fotografias são ilustrativas e não estabelecem vínculo das pessoas retratadas com os cadastros. A simulação não cria cobrança, PIX válido, débito ou transferência real.
 
-A base contém 21 contas (um administrador, dez prestadoras e dez usuários), dez negócios, cinquenta profissionais (trinta mulheres e vinte homens, incluindo as dez gestoras), cinquenta ofertas de serviços e cinquenta itens de portfólio de exemplo.
+A base contém 21 contas (um administrador, dez prestadoras e dez usuários), dez negócios, cinquenta profissionais (trinta mulheres e vinte homens, incluindo as dez gestoras), cinquenta ofertas de serviços e cinquenta itens de portfólio de exemplo. Cada negócio começa com cinco integrantes, cinco serviços e cinco itens de portfólio. Os cinquenta retratos são distintos. Os itens de portfólio reutilizam sete fotografias de atividades e ambientes, conforme o segmento, e não representam cinquenta trabalhos fotografados.
 
 ## 1. Todos os acessos
 
@@ -58,7 +58,7 @@ Clique em **Conversar** e envie uma mensagem de teste. Exemplo: “Preciso repar
 
 ### 4. Consulte a agenda e os valores
 
-Escolha **Reparo de torneira ou pequeno vazamento**, associado a Paulo Costa, por **R$ 150,00**. Use **Ver agenda** ou **Agendar e contratar**; selecione data e horário, local e detalhes fictícios.
+Escolha **Reparo de torneira ou pequeno vazamento**, cuja descrição apresenta Paulo Costa como profissional de exemplo, por **R$ 150,00**. Use **Ver agenda** ou **Agendar e contratar**; selecione data e horário, local e detalhes fictícios. A contratação pertence ao negócio, e a equipe combina por mensagem quem realizará o atendimento.
 
 ### 5. Registre a contratação
 
@@ -76,9 +76,13 @@ Saia e entre com **prestadora1**, senha **prestadora1**. Em **Vendas e pedidos**
 
 Entre novamente como **usuario1**. Confira a confirmação da simulação no pedido e a situação do atendimento na **Minha agenda**. As mensagens, o pedido e o comprovante continuam vinculados às contas participantes.
 
+### 9. Conclua o atendimento de exemplo
+
+Como **prestadora1**, abra **Agenda de serviços**. Depois de confirmar o horário, use **Iniciar atendimento** e, ao terminar a simulação, **Concluir**. Em **Vendas e pedidos**, a ação **Concluir entrega** encerra o pedido após a confirmação do pagamento. Volte ao cliente e confira o histórico. A avaliação fica disponível quando a contratação ou o atendimento atende aos critérios do sistema.
+
 ### Agenda e pagamento são etapas independentes
 
-Os horários seguem Barcarena/Belém (UTC-3), exigem antecedência mínima de trinta minutos e são opções para solicitação. A prestadora deve aceitar o horário. A agenda é do negócio; a distribuição do atendimento entre integrantes deve ser combinada pela conversa.
+Os horários seguem Barcarena/Belém (UTC-3), exigem antecedência mínima de trinta minutos, ficam limitados aos próximos 120 dias e são opções para solicitação. A prestadora deve aceitar o horário. O sistema impede confirmar outro atendimento no mesmo instante para o mesmo negócio. Ele não calcula duração, intervalos ou capacidade por profissional. A agenda é do negócio; a distribuição do atendimento entre integrantes deve ser combinada pela conversa.
 
 O comprovante automático da simulação é um TXT claramente identificado como teste. Também é possível enviar comprovante fictício em PDF, JPG, PNG ou WebP de até 5 MB. O envio não confirma recebimento. A prestadora deve conferir e confirmar. O arquivo permanece privado ao pedido, disponível às partes e à administração autorizada.
 
@@ -90,7 +94,7 @@ Mantenha a apresentação do negócio, a responsável, a foto e os dados de cont
 
 ### Minha equipe
 
-Cadastre nome, função, sexo/gênero informado, vínculo com a responsável, especialidades, apresentação, foto e disponibilidade. A gestora pode também integrar a equipe e prestar serviços.
+Cadastre nome, função, sexo/gênero informado, vínculo com a responsável, especialidades, apresentação, foto e disponibilidade. A gestora pode também integrar a equipe e prestar serviços. O campo aceita Feminino, Masculino, Outro e Não informado; a base inicial usa Feminino e Masculino. **Disponível** é uma indicação geral, sem garantir um horário livre. Depois de enviar a foto, use **Adicionar à equipe** ou **Salvar alterações** para gravar o cadastro. **Desativar** retira a pessoa da equipe pública e mantém seu registro.
 
 ### Produtos e serviços
 
@@ -98,7 +102,7 @@ Monte a tabela de preços: nome, descrição, valor, tipo de oferta e foto. Para
 
 ### Portfólio e vídeos
 
-Escolha o profissional ou “Trabalho da equipe”, escreva título e descrição, envie o arquivo e clique em “Publicar no portfólio”. Enviar o arquivo é uma etapa; publicar o item é outra.
+Em **Portfólio e vídeos**, escolha o profissional ou **Trabalho da equipe**, escreva título e descrição, envie o arquivo e clique em **Publicar no portfólio**. Enviar o arquivo é uma etapa; publicar o item é outra. Para corrigir um item na interface atual, remova-o em **Remover do portfólio** e publique a versão corrigida. Essa ação retira o item da vitrine pública.
 
 ### Agenda, pedidos e mensagens
 
@@ -259,6 +263,7 @@ Esta lista é um roteiro para testar, não uma declaração de que todas as veri
 - [ ] Solicitar um horário futuro, revisar o valor e criar a contratação; verificar o pedido e a agenda.
 - [ ] Simular o pagamento e baixar o comprovante; conferir que ainda aguarda a análise da prestadora.
 - [ ] Confirmar a simulação com a prestadora e voltar ao usuário para verificar a atualização.
+- [ ] Iniciar e concluir o atendimento pela agenda; encerrar o pedido depois da conferência do pagamento e consultar o histórico como cliente.
 - [ ] Em outro pedido de teste, enviar um comprovante de exemplo em PDF ou imagem e testar a conferência.
 - [ ] Publicar uma foto e um vídeo de teste; conferir o item no perfil público do negócio.
 - [ ] Cadastrar e editar um integrante; testar disponibilidade e desativação sem apagar o restante da equipe.

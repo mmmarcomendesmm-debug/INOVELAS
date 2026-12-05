@@ -2,6 +2,25 @@ using Microsoft.EntityFrameworkCore;
 namespace InovElas;
 
 public static class V3Schema {
+ public static async Task<IAsyncDisposable> LockBootstrapAsync(AppDb db) {
+  await db.Database.OpenConnectionAsync();
+  try {
+   await using var command=db.Database.GetDbConnection().CreateCommand();
+   command.CommandText="SELECT GET_LOCK(CONCAT('inovelas-bootstrap:',DATABASE()),60)";
+   command.CommandTimeout=65;
+   if(Convert.ToInt32(await command.ExecuteScalarAsync())!=1)throw new InvalidOperationException("Outra instância está atualizando o banco. Tente iniciar novamente após a conclusão.");
+   return new BootstrapLock(db);
+  }catch{await db.Database.CloseConnectionAsync();throw;}
+ }
+ private sealed class BootstrapLock(AppDb db):IAsyncDisposable {
+  public async ValueTask DisposeAsync() {
+   try{
+    await using var command=db.Database.GetDbConnection().CreateCommand();
+    command.CommandText="SELECT RELEASE_LOCK(CONCAT('inovelas-bootstrap:',DATABASE()))";
+    await command.ExecuteScalarAsync();
+   }finally{await db.Database.CloseConnectionAsync();}
+  }
+ }
  public static async Task EnsureAsync(AppDb db) {
   var columns=new (string Table,string Name,string Definition)[]{
    ("Users","Username","varchar(64) NULL"),("Users","IsDemo","tinyint(1) NOT NULL DEFAULT 0"),

@@ -29,8 +29,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
   var db=context.HttpContext.RequestServices.GetRequiredService<AppDb>();
   var identifier=context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
   if(!Guid.TryParse(identifier,out var id)){context.Fail("Conta inválida");return;}
-  var account=await db.Users.AsNoTracking().FirstOrDefaultAsync(x=>x.Id==id&&x.IsActive);
-  if(account==null||account.Role!=context.Principal!.FindFirstValue(ClaimTypes.Role))context.Fail("Conta indisponível");
+  var account=await db.Users.IgnoreQueryFilters().AsNoTracking().FirstOrDefaultAsync(x=>x.Id==id&&x.IsActive);
+  if(account==null||account.Role!=context.Principal!.FindFirstValue(ClaimTypes.Role)||
+    account.IsDemo!=(context.Principal!.FindFirstValue("is_demo")=="true")||
+    (account.IsDemo&&!DemoData.Enabled(cfg)))context.Fail("Conta indisponível");
  }};
 });builder.Services.AddAuthorization();
 builder.Services.AddCors(o=>o.AddPolicy("frontend",p=>p.WithOrigins(cfg["Frontend:Origin"]??"http://localhost:5173").AllowAnyHeader().AllowAnyMethod()));
@@ -52,22 +54,26 @@ app.UseStaticFiles(new StaticFileOptions{FileProvider=new PhysicalFileProvider(u
 if(app.Environment.IsDevelopment()){app.UseSwagger();app.UseSwaggerUI();}
 app.MapGet("/api/health",async(AppDb db)=>{
  var connected=await db.Database.CanConnectAsync();
- return Results.Json(new{status=connected?"ok":"unavailable",service="inovelas-api",version="3.0.0",environment=cfg["App:Environment"]??"production",commit=cfg["RAILWAY_GIT_COMMIT_SHA"],database=connected?"connected":"unavailable",timestamp=DateTime.UtcNow},statusCode:connected?200:503);
+ return Results.Json(new{status=connected?"ok":"unavailable",service="inovelas-api",version="3.0.1",environment=cfg["App:Environment"]??"production",commit=cfg["RAILWAY_GIT_COMMIT_SHA"],database=connected?"connected":"unavailable",timestamp=DateTime.UtcNow},statusCode:connected?200:503);
 }).AllowAnonymous();
 app.MapGet("/api/config",(PixGateway gateway)=>Results.Ok(new{pixEnabled=gateway.Enabled,demoEnabled=DemoData.Enabled(cfg),demoNotice=DemoData.Enabled(cfg)?DemoData.Notice:null,demoStats=new{providers=10,professionals=50,customers=10},paymentMode=DemoData.Enabled(cfg)?"demo":gateway.Enabled?"pix":"offline"})).AllowAnonymous();
 
 // AUTENTICAÇÃO
 app.MapPost("/api/auth/register",async (RegisterDto input,AppDb db,IConfiguration settings)=>{
- var email=input.Email.Trim().ToLowerInvariant();
- if(input.Name.Trim().Length<2||!email.Contains('@')||email.EndsWith(".invalid")||input.Password.Length<12)return Results.BadRequest(new{error="Informe nome, e-mail válido e senha de pelo menos 12 caracteres"});
+ var email=(input.Email??"").Trim().ToLowerInvariant();
+ if(string.IsNullOrWhiteSpace(input.Name)||input.Name.Trim().Length is <2 or >200||email.Length>254||!System.Net.Mail.MailAddress.TryCreate(email,out var address)||address.Address!=email||email.EndsWith(".invalid")||string.IsNullOrEmpty(input.Password)||input.Password.Length<12||Encoding.UTF8.GetByteCount(input.Password)>72)return Results.BadRequest(new{error="Informe nome, e-mail válido e senha de pelo menos 12 caracteres (máximo 72 bytes)"});
  if(!input.AcceptTerms)return Results.BadRequest(new{error="É necessário aceitar os termos de uso e ciência do tratamento de dados cadastrais"});
- if(await db.Users.AnyAsync(x=>x.Email==email))return Results.Conflict(new{error="E-mail já cadastrado"});
+ if(await db.Users.IgnoreQueryFilters().AnyAsync(x=>x.Email==email))return Results.Conflict(new{error="E-mail já cadastrado"});
  if(input.Role!=null&&!new[]{"customer","entrepreneur"}.Contains(input.Role))return Results.BadRequest(new{error="Perfil de cadastro inválido"});
  var u=new AppUser{Name=input.Name.Trim(),Email=email,PasswordHash=Security.Hash(input.Password),Role=input.Role??"customer",TermsAcceptedAt=DateTime.UtcNow};
  db.Users.Add(u);await db.SaveChangesAsync();return Results.Ok(new{token=Security.Token(u,settings),user=new{u.Id,u.Name,u.Email,u.Role,u.Username,u.IsDemo}});
 }).RequireRateLimiting("auth");
 app.MapPost("/api/auth/login",async (LoginDto input,AppDb db,IConfiguration settings)=>{
- var email=input.Email.Trim().ToLowerInvariant().Replace("usuário","usuario");var u=await db.Users.FirstOrDefaultAsync(x=>x.Email==email||x.Username==email);
+ var email=(input.Email??"").Trim().ToLowerInvariant().Replace("usuário","usuario");
+ if(string.IsNullOrEmpty(input.Password)||email.Length>254)return Results.Unauthorized();
+ // Login selects the new account independently of any previous session token.
+ var demoEnabled=DemoData.Enabled(settings);
+ var u=await db.Users.IgnoreQueryFilters().FirstOrDefaultAsync(x=>(x.Email==email||x.Username==email)&&(demoEnabled||!x.IsDemo));
  if(u==null||!u.IsActive||!Security.Verify(input.Password,u.PasswordHash))return Results.Unauthorized();
  return Results.Ok(new{token=Security.Token(u,settings),user=new{u.Id,u.Name,u.Email,u.Role,u.Username,u.IsDemo}});
 }).RequireRateLimiting("auth");
@@ -88,9 +94,10 @@ auth.MapGet("/auth/me",async (ClaimsPrincipal user,AppDb db)=>{
 });
 auth.MapPut("/auth/profile",async (UpdateProfileDto input,ClaimsPrincipal user,AppDb db)=>{
  var u=await db.Users.FindAsync(user.UserId());if(u==null)return Results.NotFound();
- if(input.Name.Trim().Length<2)return Results.BadRequest();u.Name=input.Name.Trim();
+ if(string.IsNullOrWhiteSpace(input.Name)||input.Name.Trim().Length is <2 or >200)return Results.BadRequest();u.Name=input.Name.Trim();
  if(!string.IsNullOrWhiteSpace(input.NewPassword)){
-  if(input.NewPassword.Length<12||!Security.Verify(input.CurrentPassword??"",u.PasswordHash))return Results.BadRequest(new{error="Senha atual inválida ou nova senha com menos de 12 caracteres"});
+  if(u.IsDemo)return Results.BadRequest(new{error="As contas compartilhadas de demonstração mantêm suas senhas de acesso informadas na tela de login"});
+  if(input.NewPassword.Length<12||Encoding.UTF8.GetByteCount(input.NewPassword)>72||!Security.Verify(input.CurrentPassword??"",u.PasswordHash))return Results.BadRequest(new{error="Senha atual inválida ou nova senha fora dos limites de 12 caracteres a 72 bytes"});
   u.PasswordHash=Security.Hash(input.NewPassword);
  }
  await db.SaveChangesAsync();return Results.Ok(new{u.Id,u.Name,u.Email,u.Role,u.Username,u.IsDemo});
@@ -122,7 +129,7 @@ app.MapGet("/api/companies/{id:guid}",async(Guid id,AppDb db)=>{
  return Results.Ok(Security.PublicCompany(c,rev?.Average??0,rev?.Count??0,listings.Count,listings.Count==0?null:listings.Min(x=>x.Price)));
 }).RequireRateLimiting("public");
 app.MapGet("/api/companies/{id:guid}/listings",async(Guid id,AppDb db)=>await db.Listings.AsNoTracking().Where(x=>x.CompanyId==id&&x.Active&&db.Companies.Any(c=>c.Id==id&&c.IsPublished)).OrderBy(x=>x.Name).ToListAsync());
-app.MapGet("/api/companies/{id:guid}/reviews",async(Guid id,AppDb db)=>await (from r in db.Reviews join u in db.Users on r.UserId equals u.Id where r.CompanyId==id orderby r.CreatedAt descending select new{r.Id,r.Stars,r.Body,r.CreatedAt,author=u.Name}).Take(100).ToListAsync());
+app.MapGet("/api/companies/{id:guid}/reviews",async(Guid id,AppDb db)=>await (from r in db.Reviews join u in db.Users on r.UserId equals u.Id where r.CompanyId==id&&db.Companies.Any(c=>c.Id==id&&c.IsPublished) orderby r.CreatedAt descending select new{r.Id,r.Stars,r.Body,r.CreatedAt,author=u.Name}).Take(100).ToListAsync());
 
 // Agenda pública: revela somente horários efetivamente confirmados, sem dados de clientes.
 app.MapGet("/api/companies/{id:guid}/busy",async(Guid id,string date,AppDb db)=>{
@@ -168,22 +175,23 @@ auth.MapPost("/claims",async(ClaimDto form,ClaimsPrincipal user,AppDb db)=>{
  var c=await db.Companies.FirstOrDefaultAsync(x=>x.Cnpj==Security.Digits(form.Cnpj));
  if(c==null)return Results.NotFound(new{error="CNPJ não está no cadastro; solicite nova empresa"});
  if(c.OwnerId!=null)return Results.Conflict(new{error="Empresa já vinculada; procure a administração"});
- if(form.Evidence.Trim().Length<12)return Results.BadRequest(new{error="Descreva como comprovar a responsabilidade pelo negócio"});
+ if(string.IsNullOrWhiteSpace(form.Evidence)||form.Evidence.Trim().Length is <12 or >4000)return Results.BadRequest(new{error="Descreva como comprovar a responsabilidade pelo negócio (12 a 4000 caracteres)"});
  if(await db.Claims.AnyAsync(x=>x.CompanyId==c.Id&&x.UserId==user.UserId()&&x.Status=="pending"))return Results.Conflict(new{error="Já existe solicitação pendente"});
  var claim=new CompanyClaim{CompanyId=c.Id,UserId=user.UserId(),Evidence=form.Evidence.Trim()};db.Claims.Add(claim);await db.SaveChangesAsync();return Results.Ok(new{claim.Id,claim.Status});
 });
 auth.MapGet("/claims/mine",async(ClaimsPrincipal user,AppDb db)=>await db.Claims.Where(x=>x.UserId==user.UserId()).OrderByDescending(x=>x.CreatedAt).ToListAsync());
 auth.MapPost("/seller/companies",async(NewCompanyDto form,ClaimsPrincipal user,AppDb db)=>{
  var cnpj=Security.Digits(form.Cnpj);
- if(!ValidCnpj(cnpj)||form.Name.Trim().Length<2||form.Cnae.Trim().Length!=7)return Results.BadRequest(new{error="CNPJ, nome e CNAE principal são obrigatórios"});
- if(await db.Companies.AnyAsync(x=>x.Cnpj==cnpj))return Results.Conflict(new{error="Empresa já cadastrada. Utilize Solicitar vínculo"});
- var c=new Company{Cnpj=cnpj,IsDemo=user.FindFirstValue("is_demo")=="true",OperatorName=user.FindFirstValue(ClaimTypes.Name)??"",Name=form.Name.Trim(),Cnae=form.Cnae,Category=form.Category??"Outras atividades",Activity=form.Activity??"",City=form.City??"Barcarena",State="PA",Neighborhood=form.Neighborhood??"",Region=form.Region??"",OwnerId=user.UserId(),OwnerStatus="claimed",ReviewStatus="review",IsPublished=false};
+ var cnae=(form.Cnae??"").Trim();
+ if(!ValidCnpj(cnpj)||string.IsNullOrWhiteSpace(form.Name)||form.Name.Trim().Length is <2 or >200||cnae.Length!=7||!cnae.All(char.IsAsciiDigit)||(form.Category?.Length??0)>100)return Results.BadRequest(new{error="Informe CNPJ válido, nome e CNAE principal com sete dígitos"});
+ if(await db.Companies.IgnoreQueryFilters().AnyAsync(x=>x.Cnpj==cnpj))return Results.Conflict(new{error="Empresa já cadastrada. Utilize Solicitar vínculo"});
+ var c=new Company{Cnpj=cnpj,IsDemo=user.FindFirstValue("is_demo")=="true",OperatorName=user.FindFirstValue(ClaimTypes.Name)??"",Name=form.Name.Trim(),Cnae=cnae,Category=form.Category??"Outras atividades",Activity=form.Activity??"",City=form.City??"Barcarena",State="PA",Neighborhood=form.Neighborhood??"",Region=form.Region??"",OwnerId=user.UserId(),OwnerStatus="claimed",ReviewStatus="review",IsPublished=false};
  db.Companies.Add(c);await db.SaveChangesAsync();return Results.Ok(new{c.Id,c.ReviewStatus,message="Cadastro recebido. Publicação depende de aprovação da administração."});
 });
 auth.MapGet("/seller/companies",async(ClaimsPrincipal user,AppDb db)=>await db.Companies.Where(x=>x.OwnerId==user.UserId()).OrderBy(x=>x.Name).ToListAsync());
 auth.MapPut("/seller/companies/{id:guid}",async(Guid id,UpdateCompanyDto f,ClaimsPrincipal user,AppDb db)=>{
  var c=await db.Companies.FindAsync(id);if(c==null)return Results.NotFound();if(!Security.Owns(user,c))return Results.Forbid();
- if(f.Name.Trim().Length<2)return Results.BadRequest();
+ if(string.IsNullOrWhiteSpace(f.Name)||f.Name.Trim().Length is <2 or >200||(f.Description?.Length??0)>4000||(f.ContactEmail?.Length??0)>254)return Results.BadRequest();
  if(!V3Routes.SafeMediaUrl(f.ImageUrl))return Results.BadRequest(new{error="Endereço de imagem inválido"});
  c.Name=f.Name.Trim();c.Description=f.Description?.Trim()??"";c.ImageUrl=f.ImageUrl?.Trim()??"";
  c.ContactEmail=f.ContactEmail?.Trim()??"";c.ContactPhone=Security.Digits(f.ContactPhone);
@@ -197,13 +205,13 @@ auth.MapGet("/seller/listings",async(Guid companyId,ClaimsPrincipal user,AppDb d
 });
 auth.MapPost("/seller/listings",async(ListingDto f,ClaimsPrincipal user,AppDb db)=>{
  var c=await db.Companies.FindAsync(f.CompanyId);if(c==null)return Results.NotFound();if(!Security.Owns(user,c))return Results.Forbid();
- if(f.Name.Trim().Length<2||f.Price<0||f.Price>1000000||!new[]{"service","product"}.Contains(f.Kind)||f.Stock<0)return Results.BadRequest();
+ if(string.IsNullOrWhiteSpace(f.Name)||f.Name.Trim().Length is <2 or >200||(f.Description?.Length??0)>4000||f.Price<0||f.Price>1000000||!new[]{"service","product"}.Contains(f.Kind)||f.Stock<0||!V3Routes.SafeMediaUrl(f.ImageUrl))return Results.BadRequest(new{error="Confira nome, descrição, preço, estoque e URL de imagem da oferta"});
  var l=new Listing{CompanyId=c.Id,Name=f.Name.Trim(),Description=f.Description??"",Kind=f.Kind,Price=f.Price,Stock=f.Kind=="service"?null:f.Stock,ImageUrl=f.ImageUrl??"",Active=true};
  db.Listings.Add(l);await db.SaveChangesAsync();return Results.Ok(l);
 });
 auth.MapPut("/seller/listings/{id:guid}",async(Guid id,ListingUpdateDto f,ClaimsPrincipal user,AppDb db)=>{
  var l=await db.Listings.FindAsync(id);if(l==null)return Results.NotFound();var c=await db.Companies.FindAsync(l.CompanyId);if(c==null||!Security.Owns(user,c))return Results.Forbid();
- if(f.Name.Trim().Length<2||f.Price<0||f.Price>1000000||f.Stock<0)return Results.BadRequest();
+ if(string.IsNullOrWhiteSpace(f.Name)||f.Name.Trim().Length is <2 or >200||(f.Description?.Length??0)>4000||f.Price<0||f.Price>1000000||f.Stock<0||!V3Routes.SafeMediaUrl(f.ImageUrl))return Results.BadRequest(new{error="Confira nome, descrição, preço, estoque e URL de imagem da oferta"});
  l.Name=f.Name.Trim();l.Description=f.Description??"";l.Price=f.Price;l.Stock=l.Kind=="service"?null:f.Stock;l.ImageUrl=f.ImageUrl??"";l.Active=f.Active;
  await db.SaveChangesAsync();return Results.Ok(l);
 });
@@ -215,7 +223,7 @@ auth.MapGet("/seller/team",async(Guid companyId,ClaimsPrincipal user,AppDb db)=>
  var c=await db.Companies.FindAsync(companyId);if(c==null)return Results.NotFound();if(!Security.Owns(user,c))return Results.Forbid();return Results.Ok(await db.Staff.Where(x=>x.CompanyId==companyId).ToListAsync());
 });
 auth.MapPost("/seller/team",async(StaffDto f,ClaimsPrincipal user,AppDb db)=>{
- var c=await db.Companies.FindAsync(f.CompanyId);if(c==null)return Results.NotFound();if(!Security.Owns(user,c))return Results.Forbid();if(f.Name.Trim().Length<2)return Results.BadRequest();
+ var c=await db.Companies.FindAsync(f.CompanyId);if(c==null)return Results.NotFound();if(!Security.Owns(user,c))return Results.Forbid();
  if(!V3Routes.ValidStaff(f.Name,f.Gender,f.ImageUrl,f.Biography))return Results.BadRequest(new{error="Dados profissionais inválidos"});
  var s=new StaffMember{CompanyId=c.Id,Name=f.Name.Trim(),Title=(f.Title??"").Trim(),Relationship=(f.Relationship??"").Trim(),Skills=(f.Skills??"").Trim(),Gender=f.Gender??"nao_informado",ImageUrl=f.ImageUrl??"",Biography=f.Biography??"",Availability=f.Availability=="busy"?"busy":"available",Active=true};db.Staff.Add(s);await db.SaveChangesAsync();return Results.Ok(s);
 });
@@ -233,7 +241,7 @@ auth.MapDelete("/seller/team/{id:guid}",async(Guid id,ClaimsPrincipal user,AppDb
 auth.MapPost("/checkout",async(CheckoutDto f,ClaimsPrincipal user,AppDb db,PixGateway gateway)=>{
  if(f.Quantity<1||f.Quantity>30||!new[]{"pix","offline","demo"}.Contains(f.PaymentMethod))return Results.BadRequest(new{error="Quantidade ou forma de pagamento inválida"});
  if(f.PaymentMethod=="pix"&&!gateway.Enabled)return Results.BadRequest(new{error="PIX não habilitado. Selecione pagamento combinado"});
- await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+ await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
  await V3Routes.LockListingAsync(db,f.ListingId);
  var listing=await db.Listings.FirstOrDefaultAsync(x=>x.Id==f.ListingId&&x.Active);
  if(listing==null)return Results.NotFound(new{error="Oferta não encontrada"});
@@ -267,7 +275,7 @@ auth.MapPost("/checkout",async(CheckoutDto f,ClaimsPrincipal user,AppDb db,PixGa
 auth.MapPost("/orders",async(CreateOrderDto f,ClaimsPrincipal user,AppDb db,PixGateway gateway)=>{
  if(f.PaymentMethod=="pix"&&!gateway.Enabled)return Results.BadRequest(new{error="PIX ainda não configurado pela administração. Escolha pagamento combinado."});
  if(f.Quantity<1||f.Quantity>30||!new[]{"offline","pix","demo"}.Contains(f.PaymentMethod))return Results.BadRequest();
- await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+ await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
  await V3Routes.LockListingAsync(db,f.ListingId);
  var l=await db.Listings.FirstOrDefaultAsync(x=>x.Id==f.ListingId&&x.Active);
  if(l==null)return Results.NotFound(new{error="Oferta não encontrada"});
@@ -294,7 +302,7 @@ auth.MapGet("/orders/{id:guid}",async(Guid id,ClaimsPrincipal user,AppDb db)=>{
  var c=await db.Companies.FindAsync(o.CompanyId);if(o.BuyerId!=user.UserId()&&(c==null||!Security.Owns(user,c)))return Results.Forbid();return Results.Ok(o);
 });
 auth.MapPut("/seller/orders/{id:guid}/status",async(Guid id,OrderStatusDto f,ClaimsPrincipal user,AppDb db)=>{
- await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+ await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
  await V3Routes.LockOrderAsync(db,id);
  var o=await db.Orders.FindAsync(id);if(o==null)return Results.NotFound();var c=await db.Companies.FindAsync(o.CompanyId);if(c==null||!Security.Owns(user,c))return Results.Forbid();
  if(!new[]{"confirmed","fulfilled","cancelled"}.Contains(f.Status))return Results.BadRequest();
@@ -303,6 +311,7 @@ auth.MapPut("/seller/orders/{id:guid}/status",async(Guid id,OrderStatusDto f,Cla
  if(f.Status=="confirmed"&&o.PaymentMethod=="pix"&&o.PaidAt==null)return Results.BadRequest(new{error="Pagamento PIX ainda não confirmado pelo provedor"});
  if(f.Status=="cancelled"&&(o.Status=="paid"||o.PaidAt!=null||o.Status=="fulfilled"))return Results.BadRequest(new{error="Pedido pago ou concluído exige procedimento formal de estorno ou devolução"});
  if(f.Status=="cancelled"&&o.PaymentMethod=="pix"&&!string.IsNullOrWhiteSpace(o.ExternalPaymentId))return Results.BadRequest(new{error="Cobrança PIX já emitida: o cancelamento requer conciliação com o provedor"});
+ if(f.Status=="cancelled"&&await db.Appointments.AnyAsync(x=>x.OrderId==id&&(x.Status=="in_progress"||x.Status=="completed")))return Results.BadRequest(new{error="Atendimento iniciado ou finalizado exige análise antes do cancelamento do pedido"});
  if(f.Status=="cancelled"&&o.Status!="cancelled"){
   foreach(var line in await db.OrderLines.Where(x=>x.CustomerOrderId==id).ToListAsync()){var listing=await db.Listings.FindAsync(line.ListingId);if(listing?.Stock!=null)listing.Stock+=line.Quantity;}
  }
@@ -311,7 +320,7 @@ auth.MapPut("/seller/orders/{id:guid}/status",async(Guid id,OrderStatusDto f,Cla
 });
 // PAGAMENTO COMBINADO: responsável registra efetivo recebimento, com usuário e data.
 auth.MapPut("/seller/orders/{id:guid}/offline-payment",async(Guid id,ClaimsPrincipal user,AppDb db)=>{
- await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
+ await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
  await V3Routes.LockOrderAsync(db,id);
  var order=await db.Orders.FindAsync(id);if(order==null)return Results.NotFound();
  var company=await db.Companies.FindAsync(order.CompanyId);if(company==null||!Security.Owns(user,company))return Results.Forbid();
@@ -326,12 +335,14 @@ auth.MapPut("/seller/orders/{id:guid}/offline-payment",async(Guid id,ClaimsPrinc
 });
 // PIX MERCADO PAGO. O cliente nunca confirma pagamento apenas clicando em um botão.
 auth.MapPost("/orders/{id:guid}/pix",async(Guid id,ClaimsPrincipal user,AppDb db,PixGateway gateway,CancellationToken ct)=>{
+ await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted,ct);
+ await V3Routes.LockOrderAsync(db,id);
  var o=await db.Orders.FindAsync(new object[]{id},ct);if(o==null)return Results.NotFound();if(o.BuyerId!=user.UserId())return Results.Forbid();
- if(o.PaymentMethod!="pix"||o.Status!="pending")return Results.BadRequest(new{error="Pedido não aceita cobrança Pix"});
+ if(o.IsDemo||o.PaymentMethod!="pix"||o.Status!="pending")return Results.BadRequest(new{error="Pedido não aceita cobrança Pix"});
  if(!string.IsNullOrWhiteSpace(o.ExternalPaymentId))return Results.Ok(new{o.Id,o.ExternalPaymentId,o.PixCode,o.PixQrBase64});
  var buyer=await db.Users.FindAsync(new object[]{user.UserId()},ct);if(buyer==null)return Results.NotFound();
  var reply=await gateway.CreatePixAsync(o,buyer.Email,ct);if(!reply.ok)return Results.BadRequest(new{error=reply.error});
- o.PixCode=reply.code??"";o.PixQrBase64=reply.qr??"";o.ExternalPaymentId=reply.paymentId??"";await db.SaveChangesAsync(ct);
+ o.PixCode=reply.code??"";o.PixQrBase64=reply.qr??"";o.ExternalPaymentId=reply.paymentId??"";await db.SaveChangesAsync(ct);await tx.CommitAsync(ct);
  return Results.Ok(new{o.Id,o.ExternalPaymentId,o.PixCode,o.PixQrBase64});
 });
 auth.MapGet("/orders/{id:guid}/payment",async(Guid id,ClaimsPrincipal user,AppDb db,PixGateway gateway,CancellationToken ct)=>{
@@ -350,13 +361,9 @@ app.MapPost("/api/payments/mercadopago/webhook",async(HttpRequest request,AppDb 
  return Results.Ok(new{received=true});
 }).RequireRateLimiting("public");
 // AGENDAMENTOS
-auth.MapPost("/appointments",async(CreateAppointmentDto f,ClaimsPrincipal user,AppDb db)=>{
- var c=await db.Companies.FindAsync(f.CompanyId);if(c==null||!c.IsPublished)return Results.NotFound();
- var l=await db.Listings.FirstOrDefaultAsync(x=>x.Id==f.ListingId&&x.CompanyId==f.CompanyId&&x.Active&&x.Kind=="service");if(l==null)return Results.BadRequest(new{error="Serviço não encontrado"});
- if(f.ScheduledAt.ToUniversalTime()<DateTime.UtcNow.AddMinutes(20))return Results.BadRequest(new{error="Escolha um horário futuro"});
- var a=new Appointment{CompanyId=f.CompanyId,BuyerId=user.UserId(),ListingId=f.ListingId,ScheduledAt=f.ScheduledAt.ToUniversalTime(),Notes=f.Notes?.Trim()??"",Status="requested"};
- db.Appointments.Add(a);await db.SaveChangesAsync();return Results.Ok(a);
-});
+// New appointments must share the transactional checkout with their order.
+// Retain a descriptive response for old clients instead of accepting an orphan booking.
+auth.MapPost("/appointments",()=>Results.BadRequest(new{error="Para solicitar um serviço, use a contratação com dia, horário e forma de pagamento"}));
 auth.MapGet("/appointments",async(Guid? companyId,ClaimsPrincipal user,AppDb db)=>{
  var q=db.Appointments.AsNoTracking().AsQueryable();
  if(companyId.HasValue){var c=await db.Companies.FindAsync(companyId.Value);if(c==null||!Security.Owns(user,c))return Results.Forbid();q=q.Where(x=>x.CompanyId==companyId);}
@@ -378,6 +385,8 @@ auth.MapGet("/appointments",async(Guid? companyId,ClaimsPrincipal user,AppDb db)
  }).ToList());
 });
 auth.MapPut("/appointments/{id:guid}/cancel",async(Guid id,ClaimsPrincipal user,AppDb db)=>{
+ await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
+ await V3Routes.LockAppointmentAsync(db,id);
  var a=await db.Appointments.FindAsync(id);
  if(a==null||a.BuyerId!=user.UserId())return Results.NotFound();
  if(a.Status!="requested")return Results.BadRequest(new{error="Somente solicitações ainda não confirmadas podem ser canceladas diretamente"});
@@ -385,11 +394,13 @@ auth.MapPut("/appointments/{id:guid}/cancel",async(Guid id,ClaimsPrincipal user,
    var order=await db.Orders.FindAsync(a.OrderId.Value);
    if(order!=null&&order.PaidAt!=null)return Results.BadRequest(new{error="Pagamento já registrado. Solicite cancelamento e eventual reembolso pela administração"});
    if(order!=null&&order.PaymentMethod=="pix"&&!string.IsNullOrWhiteSpace(order.ExternalPaymentId))return Results.BadRequest(new{error="Cobrança PIX emitida: solicite cancelamento ao atendimento após conciliação"});
-   if(order!=null&&order.Status=="pending")order.Status="cancelled";
+   if(order!=null&&(order.Status=="pending"||order.Status=="confirmed"))order.Status="cancelled";
  }
- a.Status="cancelled";await db.SaveChangesAsync();return Results.Ok(new{a.Id,a.Status});
+ a.Status="cancelled";await db.SaveChangesAsync();await tx.CommitAsync();return Results.Ok(new{a.Id,a.Status});
 });
 auth.MapPut("/seller/appointments/{id:guid}/status",async(Guid id,AppointmentStatusDto f,ClaimsPrincipal user,AppDb db)=>{
+ await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
+ await V3Routes.LockAppointmentAsync(db,id);
  var a=await db.Appointments.FindAsync(id);if(a==null)return Results.NotFound();var c=await db.Companies.FindAsync(a.CompanyId);if(c==null||!Security.Owns(user,c))return Results.Forbid();
  if(!new[]{"confirmed","in_progress","completed","cancelled","rejected"}.Contains(f.Status))return Results.BadRequest();
  var allowed=a.Status switch {
@@ -398,24 +409,23 @@ auth.MapPut("/seller/appointments/{id:guid}/status",async(Guid id,AppointmentSta
   "in_progress"=>new[]{"completed"},
   _=>Array.Empty<string>()
  };
- if(!allowed.Contains(f.Status))return Results.BadRequest(new{error="Mudança de situação não permitida"});
+ if(!allowed.Contains(f.Status))return Results.BadRequest(new{error="Mudança de situação não permitida. Recarregue a agenda"});
+ var relatedOrder=a.OrderId!=null?await db.Orders.FindAsync(a.OrderId.Value):null;
  if(f.Status=="cancelled"||f.Status=="rejected"){
-   var relatedOrder=a.OrderId!=null?await db.Orders.FindAsync(a.OrderId.Value):null;
    if(relatedOrder!=null&&relatedOrder.PaidAt!=null)return Results.BadRequest(new{error="Atendimento já pago. Utilize o procedimento formal de cancelamento e reembolso"});
    if(relatedOrder!=null&&relatedOrder.PaymentMethod=="pix"&&!string.IsNullOrWhiteSpace(relatedOrder.ExternalPaymentId))return Results.BadRequest(new{error="Cobrança PIX já emitida: cancelar após conciliação com o provedor"});
-   if(relatedOrder!=null&&relatedOrder.Status=="pending")relatedOrder.Status="cancelled";
+   if(relatedOrder!=null&&(relatedOrder.Status=="pending"||relatedOrder.Status=="confirmed"))relatedOrder.Status="cancelled";
+ }else{
+   if(relatedOrder!=null&&(relatedOrder.Status=="cancelled"||relatedOrder.Status=="payment_failed"))return Results.BadRequest(new{error="Pedido cancelado ou recusado não aceita avanço do atendimento"});
+   if(f.Status=="completed"&&relatedOrder!=null&&relatedOrder.PaidAt==null)return Results.BadRequest(new{error="Confira o comprovante e registre o recebimento antes de concluir o atendimento"});
  }
  if(f.Status=="confirmed"){
-  await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.Serializable);
-  await V3Routes.LockCompanyAsync(db,a.CompanyId);
-  await db.Entry(a).ReloadAsync();if(a.Status!="requested")return Results.Conflict(new{error="Agendamento já foi atualizado; recarregue a agenda"});
-  if(a.OrderId!=null&&await db.Orders.AnyAsync(x=>x.Id==a.OrderId&&(x.Status=="cancelled"||x.Status=="payment_failed")))return Results.BadRequest(new{error="Pedido cancelado ou recusado não aceita confirmação de agenda"});
+  if(a.ScheduledAt<DateTime.UtcNow)return Results.BadRequest(new{error="O horário solicitado já passou. Combine um novo horário com a cliente"});
   var other=await db.Appointments.AnyAsync(x=>x.CompanyId==a.CompanyId&&x.Id!=a.Id&&x.ScheduledAt==a.ScheduledAt&&
     (x.Status=="confirmed"||x.Status=="in_progress"));
   if(other)return Results.Conflict(new{error="Já existe um atendimento confirmado nesse mesmo horário"});
-  a.Status=f.Status;await db.SaveChangesAsync();await tx.CommitAsync();return Results.Ok(a);
  }
- a.Status=f.Status;await db.SaveChangesAsync();return Results.Ok(a);
+ a.Status=f.Status;await db.SaveChangesAsync();await tx.CommitAsync();return Results.Ok(a);
 });
 // CONVERSAS PRIVADAS
 AuthConversationRoutes();
@@ -520,6 +530,10 @@ admin.MapPut("/companies/{id:guid}/review",async(Guid id,ModerationDto f,ClaimsP
 admin.MapGet("/claims",async(AppDb db)=>await (from cl in db.Claims join u in db.Users on cl.UserId equals u.Id join c in db.Companies on cl.CompanyId equals c.Id where cl.Status=="pending" orderby cl.CreatedAt select new{cl.Id,cl.CompanyId,cl.UserId,cl.Evidence,cl.CreatedAt,company=c.Name,cnpj=c.Cnpj,applicant=u.Name,email=u.Email}).ToListAsync());
 admin.MapPut("/claims/{id:guid}",async(Guid id,ModerationDto f,ClaimsPrincipal user,AppDb db)=>{
  if(!new[]{"approved","rejected"}.Contains(f.Status))return Results.BadRequest();
+ await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
+ var companyId=await db.Claims.AsNoTracking().Where(x=>x.Id==id).Select(x=>x.CompanyId).FirstOrDefaultAsync();
+ if(companyId==Guid.Empty)return Results.NotFound();
+ await V3Routes.LockCompanyAsync(db,companyId);
  var cl=await db.Claims.FindAsync(id);if(cl==null||cl.Status!="pending")return Results.NotFound();
  var c=await db.Companies.FindAsync(cl.CompanyId);var u=await db.Users.FindAsync(cl.UserId);if(c==null||u==null)return Results.NotFound();
  if(f.Status=="approved"){
@@ -528,7 +542,7 @@ admin.MapPut("/claims/{id:guid}",async(Guid id,ModerationDto f,ClaimsPrincipal u
   if(u.Role=="customer")u.Role="entrepreneur";
   foreach(var other in await db.Claims.Where(x=>x.CompanyId==c.Id&&x.Id!=cl.Id&&x.Status=="pending").ToListAsync())other.Status="rejected";
  }
- cl.Status=f.Status;cl.ReviewedAt=DateTime.UtcNow;cl.ReviewedBy=user.UserId();await db.SaveChangesAsync();return Results.Ok(new{cl.Id,cl.Status});
+ cl.Status=f.Status;cl.ReviewedAt=DateTime.UtcNow;cl.ReviewedBy=user.UserId();await db.SaveChangesAsync();await tx.CommitAsync();return Results.Ok(new{cl.Id,cl.Status});
 });
 admin.MapGet("/export/companies.csv",async(AppDb db)=>{
  var cs=await db.Companies.AsNoTracking().OrderBy(x=>x.Name).ToListAsync();var lines=new List<string>{"CNPJ;Nome;CNAE;Atividade;Categoria;Bairro;Regiao;Status_Revisao;Vinculo"};

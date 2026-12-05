@@ -15,11 +15,16 @@ public static class DemoData {
   if(!File.Exists(path))throw new InvalidOperationException("Dataset de demonstração V3 ausente.");
   var dataset=JsonSerializer.Deserialize<Dataset>(await File.ReadAllTextAsync(path),new JsonSerializerOptions{PropertyNameCaseInsensitive=true})??throw new InvalidOperationException("Dataset inválido.");
   if(await db.Database.SqlQueryRaw<long>("SELECT COUNT(*) AS `Value` FROM `DemoSeedVersions` WHERE `Version`={0}",dataset.Version).SingleAsync()>0)return;
-  if(dataset.Companies.Count!=10||dataset.Companies.Sum(x=>x.Staff.Count)!=50||dataset.Customers.Count!=10)throw new InvalidOperationException("Quantidade inválida no dataset V3.");
+  if(dataset.Companies.Count!=10||dataset.Companies.Any(x=>x.Staff.Count!=5)||dataset.Customers.Count!=10||
+    !dataset.Companies.Select(x=>x.Number).Order().SequenceEqual(Enumerable.Range(1,10))||
+    !dataset.Customers.Select(x=>x.Number).Order().SequenceEqual(Enumerable.Range(1,10)))throw new InvalidOperationException("Quantidade ou numeração inválida no dataset V3.");
   await using var tx=await db.Database.BeginTransactionAsync();
   async Task<AppUser> EnsureUser(string username,string name,string role) {
    var id=Id("user/"+username);var user=await db.Users.IgnoreQueryFilters().FirstOrDefaultAsync(x=>x.Id==id);
-   if(user!=null)return user;
+   if(user!=null){
+    if(!user.IsDemo||user.Username!=username||user.Role!=role)throw new InvalidOperationException("Identificador reservado de demonstração associado a outra conta: "+username);
+    return user;
+   }
    var email=username+"@demo.inovelas.invalid";
    if(await db.Users.IgnoreQueryFilters().AnyAsync(x=>x.Email==email||x.Username==username))throw new InvalidOperationException("Identificador de demonstração já utilizado por outra conta: "+username);
    user=new AppUser{Id=id,Username=username,Email=email,Name=name,Role=role,IsDemo=true,IsActive=true,PasswordHash=Security.Hash(username),TermsAcceptedAt=DateTime.UtcNow};
@@ -32,6 +37,7 @@ public static class DemoData {
    var owner=await EnsureUser("prestadora"+source.Number,source.Manager,"entrepreneur");
    var companyId=Id("company/"+source.Number);
    var company=await db.Companies.IgnoreQueryFilters().FirstOrDefaultAsync(x=>x.Id==companyId);
+   if(company!=null&&(!company.IsDemo||company.OwnerId!=owner.Id))throw new InvalidOperationException("Identificador reservado de demonstração associado a outra empresa.");
    if(company==null){
     // Identificador reservado, deliberadamente inválido como CNPJ, nunca usado em cobrança.
     company=new Company{Id=companyId,Cnpj=$"DEMO{source.Number:0000000000}",Name=source.Name,OperatorName=source.Manager,IsDemo=true,Cnae=source.Cnae,Activity=source.Category,Category=source.Category,Neighborhood=source.Neighborhood,Region=source.Neighborhood=="Vila do Conde"?"Vila do Conde":source.Neighborhood=="Vila dos Cabanos"?"Vila dos Cabanos":"Sede",Description=source.Description,ImageUrl=source.ImageUrl,OwnerId=owner.Id,OwnerStatus="claimed",ReviewStatus="approved",IsPublished=true,ContactEmail=owner.Email,ContactPhone="",ContactPublic=true,FullAddress="Endereço fictício para demonstração - Barcarena/PA",RegistrationStatus="DEMONSTRAÇÃO",MeiStatus="Não se aplica"};
