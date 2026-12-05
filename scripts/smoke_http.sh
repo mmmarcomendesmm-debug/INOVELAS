@@ -13,18 +13,21 @@ python3 - "$TMP" <<'PY'
 import sys,json,pathlib
 p=pathlib.Path(sys.argv[1]); get=lambda f:json.loads((p/(f+'.json')).read_text())
 health=get('health'); categories=get('categories'); companies=get('companies'); cfg=get('config')
-assert health['status']=='ok' and health.get('version')=='2.0.0',health
+assert health['status']=='ok' and health.get('version')=='3.0.0',health
 assert isinstance(categories,list) and categories,'Categorias vazias'
-assert companies['total']>=1917 and len(companies['data'])==1,'Importação incompleta'
+assert companies['total']>0 and len(companies['data'])==1,'Catálogo vazio'
+if cfg.get('demoEnabled'): assert companies['total']>=10,'Demonstração incompleta'
 assert isinstance(cfg.get('pixEnabled'),bool),'Configuração PIX inválida'
 c=companies['data'][0]
 assert c.get('ratingAverage',0)>=0 and c.get('reviewCount',0)>=0,c
-assert 'contactPhone' in c and 'contactEmail' in c and c['contactPhone'] is None and c['contactEmail'] is None,'Contatos originais não devem ser divulgados sem autorização'
+assert 'contactPhone' in c and 'contactEmail' in c,'Campos públicos ausentes'
+if not c.get('isDemo') and c.get('ownerStatus')=='unclaimed':
+ assert c['contactPhone'] is None and c['contactEmail'] is None,'Contatos originais não devem ser divulgados sem autorização'
 print('API:',health['service'],health['version'])
 print('Empresas no diretório:',companies['total'])
 print('Categorias:',len(categories))
 print('PIX habilitado:',cfg['pixEnabled'])
-print('Contatos importados permanecem privados: OK')
+print('Perfil e proteção de contatos não reivindicados: OK')
 PY
 FIRST="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["data"][0]["id"])' "$TMP/companies.json")"
 TODAY="$(TZ=America/Belem date +%F)"

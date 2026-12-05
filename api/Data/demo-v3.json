@@ -1,0 +1,688 @@
+{
+  "version": "inovelas-demo-v3-2026-12",
+  "notice": "DEMONSTRAÇÃO: pessoas, negócios, portfólios, valores e transações fictícios; fotografias ilustrativas.",
+  "companies": [
+    {
+      "number": 1,
+      "manager": "Ana Lúcia Costa",
+      "name": "Ana Lar e Reparos",
+      "category": "Manutenção residencial",
+      "cnae": "4321500",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-1.jpg",
+      "portfolioUrl": "/demo/portfolio/maintenance.jpg",
+      "description": "Negócio fictício administrado por Ana Lúcia Costa. A responsável organiza o atendimento, apresenta os preços e gerencia sua equipe de mulheres e homens, incluindo familiares. Catálogo de demonstração; fotos ilustrativas e valores simulados.",
+      "staff": [
+        {
+          "name": "Ana Lúcia Costa",
+          "gender": "feminino",
+          "title": "Gestora e vistoriadora",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-1.jpg",
+          "biography": "Perfil fictício de gestora e vistoriadora, integrante da equipe gerenciada por Ana Lúcia Costa. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Vistoria e planejamento de manutenção",
+          "price": 80
+        },
+        {
+          "name": "Rita Costa",
+          "gender": "feminino",
+          "title": "Pintora",
+          "relationship": "Irmã",
+          "imageUrl": "/demo/people/women-11.jpg",
+          "biography": "Perfil fictício de pintora, integrante da equipe gerenciada por Ana Lúcia Costa. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Pintura de um cômodo - mão de obra",
+          "price": 280
+        },
+        {
+          "name": "Marina Costa",
+          "gender": "feminino",
+          "title": "Eletricista",
+          "relationship": "Filha",
+          "imageUrl": "/demo/people/women-12.jpg",
+          "biography": "Perfil fictício de eletricista, integrante da equipe gerenciada por Ana Lúcia Costa. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Troca de tomadas e interruptores",
+          "price": 120
+        },
+        {
+          "name": "Paulo Costa",
+          "gender": "masculino",
+          "title": "Encanador",
+          "relationship": "Marido",
+          "imageUrl": "/demo/people/men-1.jpg",
+          "biography": "Perfil fictício de encanador, integrante da equipe gerenciada por Ana Lúcia Costa. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Reparo de torneira ou pequeno vazamento",
+          "price": 150
+        },
+        {
+          "name": "João Costa",
+          "gender": "masculino",
+          "title": "Marceneiro",
+          "relationship": "Cunhado",
+          "imageUrl": "/demo/people/men-2.jpg",
+          "biography": "Perfil fictício de marceneiro, integrante da equipe gerenciada por Ana Lúcia Costa. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Ajuste de portas e móveis",
+          "price": 180
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "manager": "Bruna Ferreira",
+      "name": "Bruna Beleza e Cuidado",
+      "category": "Beleza e bem-estar",
+      "cnae": "9602501",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-2.jpg",
+      "portfolioUrl": "/demo/portfolio/beauty.jpg",
+      "description": "Negócio fictício administrado por Bruna Ferreira. A responsável organiza o atendimento, apresenta os preços e gerencia sua equipe de mulheres e homens, incluindo familiares. Catálogo de demonstração; fotos ilustrativas e valores simulados.",
+      "staff": [
+        {
+          "name": "Bruna Ferreira",
+          "gender": "feminino",
+          "title": "Cabeleireira e gestora",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-2.jpg",
+          "biography": "Perfil fictício de cabeleireira e gestora, integrante da equipe gerenciada por Bruna Ferreira. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Corte feminino e finalização",
+          "price": 90
+        },
+        {
+          "name": "Camila Ferreira",
+          "gender": "feminino",
+          "title": "Manicure e pedicure",
+          "relationship": "Irmã",
+          "imageUrl": "/demo/people/women-13.jpg",
+          "biography": "Perfil fictício de manicure e pedicure, integrante da equipe gerenciada por Bruna Ferreira. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Manicure e pedicure",
+          "price": 60
+        },
+        {
+          "name": "Luana Ferreira",
+          "gender": "feminino",
+          "title": "Maquiadora",
+          "relationship": "Prima",
+          "imageUrl": "/demo/people/women-14.jpg",
+          "biography": "Perfil fictício de maquiadora, integrante da equipe gerenciada por Bruna Ferreira. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Maquiagem social",
+          "price": 150
+        },
+        {
+          "name": "Rafael Ferreira",
+          "gender": "masculino",
+          "title": "Barbeiro",
+          "relationship": "Marido",
+          "imageUrl": "/demo/people/men-3.jpg",
+          "biography": "Perfil fictício de barbeiro, integrante da equipe gerenciada por Bruna Ferreira. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Corte masculino e barba",
+          "price": 65
+        },
+        {
+          "name": "Thiago Ferreira",
+          "gender": "masculino",
+          "title": "Massoterapeuta",
+          "relationship": "Irmão",
+          "imageUrl": "/demo/people/men-4.jpg",
+          "biography": "Perfil fictício de massoterapeuta, integrante da equipe gerenciada por Bruna Ferreira. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Massagem relaxante de 50 minutos",
+          "price": 130
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "manager": "Carla Nascimento",
+      "name": "Carla Sabores da Terra",
+      "category": "Alimentação",
+      "cnae": "5620104",
+      "neighborhood": "Pioneiro",
+      "imageUrl": "/demo/people/women-3.jpg",
+      "portfolioUrl": "/demo/portfolio/food.jpg",
+      "description": "Negócio fictício administrado por Carla Nascimento. A responsável organiza o atendimento, apresenta os preços e gerencia sua equipe de mulheres e homens, incluindo familiares. Catálogo de demonstração; fotos ilustrativas e valores simulados.",
+      "staff": [
+        {
+          "name": "Carla Nascimento",
+          "gender": "feminino",
+          "title": "Cozinheira e gestora",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-3.jpg",
+          "biography": "Perfil fictício de cozinheira e gestora, integrante da equipe gerenciada por Carla Nascimento. Atua em Pioneiro, Barcarena. Foto ilustrativa.",
+          "service": "Preparo de almoço familiar",
+          "price": 180
+        },
+        {
+          "name": "Lívia Nascimento",
+          "gender": "feminino",
+          "title": "Confeiteira",
+          "relationship": "Filha",
+          "imageUrl": "/demo/people/women-15.jpg",
+          "biography": "Perfil fictício de confeiteira, integrante da equipe gerenciada por Carla Nascimento. Atua em Pioneiro, Barcarena. Foto ilustrativa.",
+          "service": "Oficina de confeitaria de duas horas",
+          "price": 140
+        },
+        {
+          "name": "Mônica Nascimento",
+          "gender": "feminino",
+          "title": "Cozinheira regional",
+          "relationship": "Irmã",
+          "imageUrl": "/demo/people/women-16.jpg",
+          "biography": "Perfil fictício de cozinheira regional, integrante da equipe gerenciada por Carla Nascimento. Atua em Pioneiro, Barcarena. Foto ilustrativa.",
+          "service": "Preparo de cardápio paraense",
+          "price": 200
+        },
+        {
+          "name": "Pedro Nascimento",
+          "gender": "masculino",
+          "title": "Churrasqueiro",
+          "relationship": "Marido",
+          "imageUrl": "/demo/people/men-5.jpg",
+          "biography": "Perfil fictício de churrasqueiro, integrante da equipe gerenciada por Carla Nascimento. Atua em Pioneiro, Barcarena. Foto ilustrativa.",
+          "service": "Churrasqueiro por quatro horas",
+          "price": 320
+        },
+        {
+          "name": "Lucas Nascimento",
+          "gender": "masculino",
+          "title": "Garçom",
+          "relationship": "Filho",
+          "imageUrl": "/demo/people/men-6.jpg",
+          "biography": "Perfil fictício de garçom, integrante da equipe gerenciada por Carla Nascimento. Atua em Pioneiro, Barcarena. Foto ilustrativa.",
+          "service": "Atendimento de evento por quatro horas",
+          "price": 160
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "manager": "Denise Oliveira",
+      "name": "Denise Jardim Vivo",
+      "category": "Jardinagem",
+      "cnae": "8130300",
+      "neighborhood": "Vila do Conde",
+      "imageUrl": "/demo/people/women-4.jpg",
+      "portfolioUrl": "/demo/portfolio/garden.jpg",
+      "description": "Negócio fictício administrado por Denise Oliveira. A responsável organiza o atendimento, apresenta os preços e gerencia sua equipe de mulheres e homens, incluindo familiares. Catálogo de demonstração; fotos ilustrativas e valores simulados.",
+      "staff": [
+        {
+          "name": "Denise Oliveira",
+          "gender": "feminino",
+          "title": "Paisagista e gestora",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-4.jpg",
+          "biography": "Perfil fictício de paisagista e gestora, integrante da equipe gerenciada por Denise Oliveira. Atua em Vila do Conde, Barcarena. Foto ilustrativa.",
+          "service": "Visita e projeto de pequeno jardim",
+          "price": 150
+        },
+        {
+          "name": "Sônia Oliveira",
+          "gender": "feminino",
+          "title": "Jardineira",
+          "relationship": "Irmã",
+          "imageUrl": "/demo/people/women-17.jpg",
+          "biography": "Perfil fictício de jardineira, integrante da equipe gerenciada por Denise Oliveira. Atua em Vila do Conde, Barcarena. Foto ilustrativa.",
+          "service": "Manutenção de canteiro",
+          "price": 130
+        },
+        {
+          "name": "Amanda Oliveira",
+          "gender": "feminino",
+          "title": "Cuidadora de plantas",
+          "relationship": "Filha",
+          "imageUrl": "/demo/people/women-18.jpg",
+          "biography": "Perfil fictício de cuidadora de plantas, integrante da equipe gerenciada por Denise Oliveira. Atua em Vila do Conde, Barcarena. Foto ilustrativa.",
+          "service": "Cuidados com plantas em vasos",
+          "price": 85
+        },
+        {
+          "name": "Carlos Oliveira",
+          "gender": "masculino",
+          "title": "Jardineiro",
+          "relationship": "Marido",
+          "imageUrl": "/demo/people/men-7.jpg",
+          "biography": "Perfil fictício de jardineiro, integrante da equipe gerenciada por Denise Oliveira. Atua em Vila do Conde, Barcarena. Foto ilustrativa.",
+          "service": "Poda de arbustos baixos",
+          "price": 180
+        },
+        {
+          "name": "Mateus Oliveira",
+          "gender": "masculino",
+          "title": "Instalador de irrigação",
+          "relationship": "Sobrinho",
+          "imageUrl": "/demo/people/men-8.jpg",
+          "biography": "Perfil fictício de instalador de irrigação, integrante da equipe gerenciada por Denise Oliveira. Atua em Vila do Conde, Barcarena. Foto ilustrativa.",
+          "service": "Instalação de irrigação de jardim",
+          "price": 250
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "manager": "Elisa Santos",
+      "name": "Elisa Costura Criativa",
+      "category": "Moda e costura",
+      "cnae": "1412601",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-5.jpg",
+      "portfolioUrl": "/demo/portfolio/tailoring.jpg",
+      "description": "Negócio fictício administrado por Elisa Santos. A responsável organiza o atendimento, apresenta os preços e gerencia sua equipe de mulheres e homens, incluindo familiares. Catálogo de demonstração; fotos ilustrativas e valores simulados.",
+      "staff": [
+        {
+          "name": "Elisa Santos",
+          "gender": "feminino",
+          "title": "Costureira e gestora",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-5.jpg",
+          "biography": "Perfil fictício de costureira e gestora, integrante da equipe gerenciada por Elisa Santos. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Ajuste de vestido simples",
+          "price": 100
+        },
+        {
+          "name": "Bárbara Santos",
+          "gender": "feminino",
+          "title": "Bordadeira",
+          "relationship": "Irmã",
+          "imageUrl": "/demo/people/women-19.jpg",
+          "biography": "Perfil fictício de bordadeira, integrante da equipe gerenciada por Elisa Santos. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Bordado personalizado",
+          "price": 75
+        },
+        {
+          "name": "Patrícia Santos",
+          "gender": "feminino",
+          "title": "Modelista",
+          "relationship": "Filha",
+          "imageUrl": "/demo/people/women-20.jpg",
+          "biography": "Perfil fictício de modelista, integrante da equipe gerenciada por Elisa Santos. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Modelagem de peça sob medida",
+          "price": 180
+        },
+        {
+          "name": "Daniel Santos",
+          "gender": "masculino",
+          "title": "Alfaiate",
+          "relationship": "Marido",
+          "imageUrl": "/demo/people/men-9.jpg",
+          "biography": "Perfil fictício de alfaiate, integrante da equipe gerenciada por Elisa Santos. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Ajuste de calça social",
+          "price": 70
+        },
+        {
+          "name": "André Santos",
+          "gender": "masculino",
+          "title": "Costureiro",
+          "relationship": "Irmão",
+          "imageUrl": "/demo/people/men-10.jpg",
+          "biography": "Perfil fictício de costureiro, integrante da equipe gerenciada por Elisa Santos. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Confecção de capa de almofada",
+          "price": 55
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "manager": "Fabiana Rodrigues",
+      "name": "Fabiana Casa em Ordem",
+      "category": "Limpeza e organização",
+      "cnae": "8121400",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-6.jpg",
+      "portfolioUrl": "/demo/portfolio/cleaning.jpg",
+      "description": "Negócio fictício administrado por Fabiana Rodrigues. A responsável organiza o atendimento, apresenta os preços e gerencia sua equipe de mulheres e homens, incluindo familiares. Catálogo de demonstração; fotos ilustrativas e valores simulados.",
+      "staff": [
+        {
+          "name": "Fabiana Rodrigues",
+          "gender": "feminino",
+          "title": "Organizadora e gestora",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-6.jpg",
+          "biography": "Perfil fictício de organizadora e gestora, integrante da equipe gerenciada por Fabiana Rodrigues. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Organização de armário",
+          "price": 160
+        },
+        {
+          "name": "Cláudia Rodrigues",
+          "gender": "feminino",
+          "title": "Diarista",
+          "relationship": "Irmã",
+          "imageUrl": "/demo/people/women-21.jpg",
+          "biography": "Perfil fictício de diarista, integrante da equipe gerenciada por Fabiana Rodrigues. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Limpeza residencial por quatro horas",
+          "price": 180
+        },
+        {
+          "name": "Renata Rodrigues",
+          "gender": "feminino",
+          "title": "Passadeira",
+          "relationship": "Prima",
+          "imageUrl": "/demo/people/women-22.jpg",
+          "biography": "Perfil fictício de passadeira, integrante da equipe gerenciada por Fabiana Rodrigues. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Passadoria por duas horas",
+          "price": 95
+        },
+        {
+          "name": "Marcos Rodrigues",
+          "gender": "masculino",
+          "title": "Higienizador de estofados",
+          "relationship": "Marido",
+          "imageUrl": "/demo/people/men-11.jpg",
+          "biography": "Perfil fictício de higienizador de estofados, integrante da equipe gerenciada por Fabiana Rodrigues. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Higienização de sofá de dois lugares",
+          "price": 220
+        },
+        {
+          "name": "Bruno Rodrigues",
+          "gender": "masculino",
+          "title": "Limpador de vidros",
+          "relationship": "Irmão",
+          "imageUrl": "/demo/people/men-12.jpg",
+          "biography": "Perfil fictício de limpador de vidros, integrante da equipe gerenciada por Fabiana Rodrigues. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Limpeza de janelas térreas",
+          "price": 130
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "manager": "Gabriela Almeida",
+      "name": "Gabriela Conecta Tech",
+      "category": "Tecnologia e assistência",
+      "cnae": "9511800",
+      "neighborhood": "Pioneiro",
+      "imageUrl": "/demo/people/women-7.jpg",
+      "portfolioUrl": "/demo/portfolio/technology.jpg",
+      "description": "Negócio fictício administrado por Gabriela Almeida. A responsável organiza o atendimento, apresenta os preços e gerencia sua equipe de mulheres e homens, incluindo familiares. Catálogo de demonstração; fotos ilustrativas e valores simulados.",
+      "staff": [
+        {
+          "name": "Gabriela Almeida",
+          "gender": "feminino",
+          "title": "Técnica e gestora",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-7.jpg",
+          "biography": "Perfil fictício de técnica e gestora, integrante da equipe gerenciada por Gabriela Almeida. Atua em Pioneiro, Barcarena. Foto ilustrativa.",
+          "service": "Diagnóstico de computador",
+          "price": 100
+        },
+        {
+          "name": "Priscila Almeida",
+          "gender": "feminino",
+          "title": "Instrutora digital",
+          "relationship": "Irmã",
+          "imageUrl": "/demo/people/women-23.jpg",
+          "biography": "Perfil fictício de instrutora digital, integrante da equipe gerenciada por Gabriela Almeida. Atua em Pioneiro, Barcarena. Foto ilustrativa.",
+          "service": "Aula de informática de uma hora",
+          "price": 70
+        },
+        {
+          "name": "Bianca Almeida",
+          "gender": "feminino",
+          "title": "Designer digital",
+          "relationship": "Filha",
+          "imageUrl": "/demo/people/women-24.jpg",
+          "biography": "Perfil fictício de designer digital, integrante da equipe gerenciada por Gabriela Almeida. Atua em Pioneiro, Barcarena. Foto ilustrativa.",
+          "service": "Criação de arte para rede social",
+          "price": 85
+        },
+        {
+          "name": "Felipe Almeida",
+          "gender": "masculino",
+          "title": "Técnico de redes",
+          "relationship": "Marido",
+          "imageUrl": "/demo/people/men-13.jpg",
+          "biography": "Perfil fictício de técnico de redes, integrante da equipe gerenciada por Gabriela Almeida. Atua em Pioneiro, Barcarena. Foto ilustrativa.",
+          "service": "Configuração de Wi-Fi residencial",
+          "price": 140
+        },
+        {
+          "name": "Gustavo Almeida",
+          "gender": "masculino",
+          "title": "Técnico de computadores",
+          "relationship": "Irmão",
+          "imageUrl": "/demo/people/men-14.jpg",
+          "biography": "Perfil fictício de técnico de computadores, integrante da equipe gerenciada por Gabriela Almeida. Atua em Pioneiro, Barcarena. Foto ilustrativa.",
+          "service": "Limpeza preventiva de computador",
+          "price": 160
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "manager": "Helena Martins",
+      "name": "Helena Reforma em Família",
+      "category": "Construção e reformas",
+      "cnae": "4399103",
+      "neighborhood": "Vila do Conde",
+      "imageUrl": "/demo/people/women-8.jpg",
+      "portfolioUrl": "/demo/portfolio/maintenance.jpg",
+      "description": "Negócio fictício administrado por Helena Martins. A responsável organiza o atendimento, apresenta os preços e gerencia sua equipe de mulheres e homens, incluindo familiares. Catálogo de demonstração; fotos ilustrativas e valores simulados.",
+      "staff": [
+        {
+          "name": "Helena Martins",
+          "gender": "feminino",
+          "title": "Gestora de obras",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-8.jpg",
+          "biography": "Perfil fictício de gestora de obras, integrante da equipe gerenciada por Helena Martins. Atua em Vila do Conde, Barcarena. Foto ilustrativa.",
+          "service": "Levantamento de pequenos reparos",
+          "price": 120
+        },
+        {
+          "name": "Cíntia Martins",
+          "gender": "feminino",
+          "title": "Azulejista",
+          "relationship": "Irmã",
+          "imageUrl": "/demo/people/women-25.jpg",
+          "biography": "Perfil fictício de azulejista, integrante da equipe gerenciada por Helena Martins. Atua em Vila do Conde, Barcarena. Foto ilustrativa.",
+          "service": "Reparo de revestimento - visita",
+          "price": 200
+        },
+        {
+          "name": "Tainá Martins",
+          "gender": "feminino",
+          "title": "Pintora",
+          "relationship": "Filha",
+          "imageUrl": "/demo/people/women-26.jpg",
+          "biography": "Perfil fictício de pintora, integrante da equipe gerenciada por Helena Martins. Atua em Vila do Conde, Barcarena. Foto ilustrativa.",
+          "service": "Pintura de porta de madeira",
+          "price": 160
+        },
+        {
+          "name": "Antônio Martins",
+          "gender": "masculino",
+          "title": "Pedreiro",
+          "relationship": "Marido",
+          "imageUrl": "/demo/people/men-15.jpg",
+          "biography": "Perfil fictício de pedreiro, integrante da equipe gerenciada por Helena Martins. Atua em Vila do Conde, Barcarena. Foto ilustrativa.",
+          "service": "Diária de pequenos reparos de alvenaria",
+          "price": 280
+        },
+        {
+          "name": "José Martins",
+          "gender": "masculino",
+          "title": "Carpinteiro",
+          "relationship": "Cunhado",
+          "imageUrl": "/demo/people/men-16.jpg",
+          "biography": "Perfil fictício de carpinteiro, integrante da equipe gerenciada por Helena Martins. Atua em Vila do Conde, Barcarena. Foto ilustrativa.",
+          "service": "Reparo de estrutura de madeira",
+          "price": 250
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "manager": "Irene Souza",
+      "name": "Irene Bem-Estar",
+      "category": "Cuidados pessoais",
+      "cnae": "9602502",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-9.jpg",
+      "portfolioUrl": "/demo/portfolio/beauty.jpg",
+      "description": "Negócio fictício administrado por Irene Souza. A responsável organiza o atendimento, apresenta os preços e gerencia sua equipe de mulheres e homens, incluindo familiares. Catálogo de demonstração; fotos ilustrativas e valores simulados.",
+      "staff": [
+        {
+          "name": "Irene Souza",
+          "gender": "feminino",
+          "title": "Esteticista e gestora",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-9.jpg",
+          "biography": "Perfil fictício de esteticista e gestora, integrante da equipe gerenciada por Irene Souza. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Cuidados estéticos faciais básicos",
+          "price": 120
+        },
+        {
+          "name": "Débora Souza",
+          "gender": "feminino",
+          "title": "Designer de sobrancelhas",
+          "relationship": "Irmã",
+          "imageUrl": "/demo/people/women-27.jpg",
+          "biography": "Perfil fictício de designer de sobrancelhas, integrante da equipe gerenciada por Irene Souza. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Design de sobrancelhas",
+          "price": 45
+        },
+        {
+          "name": "Natália Souza",
+          "gender": "feminino",
+          "title": "Manicure",
+          "relationship": "Filha",
+          "imageUrl": "/demo/people/women-28.jpg",
+          "biography": "Perfil fictício de manicure, integrante da equipe gerenciada por Irene Souza. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Esmaltação e cuidados das unhas",
+          "price": 40
+        },
+        {
+          "name": "Ricardo Souza",
+          "gender": "masculino",
+          "title": "Instrutor de alongamento",
+          "relationship": "Marido",
+          "imageUrl": "/demo/people/men-17.jpg",
+          "biography": "Perfil fictício de instrutor de alongamento, integrante da equipe gerenciada por Irene Souza. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Sessão orientada de alongamento",
+          "price": 80
+        },
+        {
+          "name": "Eduardo Souza",
+          "gender": "masculino",
+          "title": "Massoterapeuta",
+          "relationship": "Irmão",
+          "imageUrl": "/demo/people/men-18.jpg",
+          "biography": "Perfil fictício de massoterapeuta, integrante da equipe gerenciada por Irene Souza. Atua em Centro, Barcarena. Foto ilustrativa.",
+          "service": "Massagem relaxante",
+          "price": 110
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "manager": "Juliana Pereira",
+      "name": "Juliana Festas e Afeto",
+      "category": "Eventos e decoração",
+      "cnae": "8230001",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-10.jpg",
+      "portfolioUrl": "/demo/portfolio/garden.jpg",
+      "description": "Negócio fictício administrado por Juliana Pereira. A responsável organiza o atendimento, apresenta os preços e gerencia sua equipe de mulheres e homens, incluindo familiares. Catálogo de demonstração; fotos ilustrativas e valores simulados.",
+      "staff": [
+        {
+          "name": "Juliana Pereira",
+          "gender": "feminino",
+          "title": "Decoradora e gestora",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-10.jpg",
+          "biography": "Perfil fictício de decoradora e gestora, integrante da equipe gerenciada por Juliana Pereira. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Montagem de decoração de mesa",
+          "price": 250
+        },
+        {
+          "name": "Letícia Pereira",
+          "gender": "feminino",
+          "title": "Florista",
+          "relationship": "Irmã",
+          "imageUrl": "/demo/people/women-29.jpg",
+          "biography": "Perfil fictício de florista, integrante da equipe gerenciada por Juliana Pereira. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Montagem de arranjo floral",
+          "price": 120
+        },
+        {
+          "name": "Vanessa Pereira",
+          "gender": "feminino",
+          "title": "Recreadora",
+          "relationship": "Prima",
+          "imageUrl": "/demo/people/women-30.jpg",
+          "biography": "Perfil fictício de recreadora, integrante da equipe gerenciada por Juliana Pereira. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Recreação infantil por duas horas",
+          "price": 200
+        },
+        {
+          "name": "Roberto Pereira",
+          "gender": "masculino",
+          "title": "Montador de eventos",
+          "relationship": "Marido",
+          "imageUrl": "/demo/people/men-19.jpg",
+          "biography": "Perfil fictício de montador de eventos, integrante da equipe gerenciada por Juliana Pereira. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Montagem de mobiliário de festa",
+          "price": 180
+        },
+        {
+          "name": "Diego Pereira",
+          "gender": "masculino",
+          "title": "Fotógrafo",
+          "relationship": "Filho",
+          "imageUrl": "/demo/people/men-20.jpg",
+          "biography": "Perfil fictício de fotógrafo, integrante da equipe gerenciada por Juliana Pereira. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
+          "service": "Cobertura fotográfica de uma hora",
+          "price": 220
+        }
+      ]
+    }
+  ],
+  "customers": [
+    {
+      "number": 1,
+      "name": "Adriana Lima",
+      "email": "usuario1@demo.inovelas.invalid"
+    },
+    {
+      "number": 2,
+      "name": "Beatriz Cardoso",
+      "email": "usuario2@demo.inovelas.invalid"
+    },
+    {
+      "number": 3,
+      "name": "Cristina Ramos",
+      "email": "usuario3@demo.inovelas.invalid"
+    },
+    {
+      "number": 4,
+      "name": "Douglas Barros",
+      "email": "usuario4@demo.inovelas.invalid"
+    },
+    {
+      "number": 5,
+      "name": "Elaine Moraes",
+      "email": "usuario5@demo.inovelas.invalid"
+    },
+    {
+      "number": 6,
+      "name": "Fernando Rocha",
+      "email": "usuario6@demo.inovelas.invalid"
+    },
+    {
+      "number": 7,
+      "name": "Gisele Castro",
+      "email": "usuario7@demo.inovelas.invalid"
+    },
+    {
+      "number": 8,
+      "name": "Henrique Dias",
+      "email": "usuario8@demo.inovelas.invalid"
+    },
+    {
+      "number": 9,
+      "name": "Isabela Araújo",
+      "email": "usuario9@demo.inovelas.invalid"
+    },
+    {
+      "number": 10,
+      "name": "Leonardo Monteiro",
+      "email": "usuario10@demo.inovelas.invalid"
+    }
+  ]
+}

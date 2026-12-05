@@ -1,21 +1,29 @@
 # INOV ELAS — plataforma integral React + ASP.NET Core 8 + MySQL
 
-## Versão atual para testes: 2.0.1
+## Versão atual para testes: 3.0.0
 
-Fonte recuperada: pacote V2 entregue em 30/11/2026. A revisão 2.0.1 acrescenta publicação no Railway, identificação da versão, ajustes de compilação, importação administrativa controlada e paleta rosa. Consulte [a configuração do Railway](docs/RAILWAY_V2.md). As instruções de VPS e as notas históricas abaixo descrevem a entrega V2 original.
+A V3 acrescenta 21 acessos demonstrativos, dez negócios gerenciados por mulheres, cinquenta profissionais com fotos ilustrativas, cinquenta ofertas e portfólios, gestão de equipes e familiares, uploads de vídeo e comprovantes privados. Consulte o [manual completo de demonstração](docs/GUIA_DEMONSTRACAO_V3.md), com todos os logins e o roteiro de contratação.
+
+A demonstração é habilitada por `App__Environment=testes` ou `Demo__Enabled=true`. O seed é versionado e não sobrescreve os registros existentes. As contas de teste usam senha igual ao login: `admin`, `prestadora1` a `prestadora10` e `usuario1` a `usuario10`. Mesmo `admin/admin` só administra os dados fictícios. O administrador original permanece separado. Ao desabilitar a demonstração, seus registros deixam de aparecer e seus logins deixam de funcionar.
+
+O pagamento demonstrativo não movimenta dinheiro: o cliente simula ou anexa um comprovante, que permanece aguardando conferência até a responsável confirmar. O aceite do horário é uma ação separada. Comprovantes ficam fora da pasta pública e exigem autenticação e autorização do pedido para download. Fotos aceitam até 5 MiB, vídeos MP4/WebM até 30 MiB e comprovantes PDF/JPG/PNG/WebP até 5 MiB.
+
+Verificação HTTP da V3: `python3 scripts/check_demo_v3.py --base-url https://inovelas-testes.up.railway.app --all-logins`. A opção `--write-demo` também cria uma contratação fictícia identificada como verificação e testa mensagens, comprovante, confirmação e proteção do horário; ela nunca chama o gateway real.
+
+Fonte anterior: pacote V2 entregue em 30/11/2026 e revisão 2.0.1 publicada no Railway. Consulte [a configuração original do Railway](docs/RAILWAY_V2.md). As instruções de VPS e os números da planilha abaixo são referências históricas da entrega V2.
 
 O código público não inclui a planilha nem o JSON privado de empresas. A base deve ser enviada diretamente ao servidor por administrador, pela importação protegida, e permanece no MySQL.
 
 ## Escopo funcional entregue no código
 
-O projeto **não contém lançamentos, vendas, usuários ou pagamentos de demonstração**. Os 2.040 registros empresariais são oriundos da planilha real fornecida. Os perfis começam sem produtos, até que a responsável comprove a gestão e faça o cadastro.
+A V3 inclui o conjunto fictício descrito acima. Os números de 2.040 registros empresariais abaixo referem-se à planilha histórica, que não acompanha o repositório público. A publicação de testes estava sem empresas importadas antes do novo seed; isso não significa que a planilha histórica tenha sido importada.
 
 - **Diretório público:** busca por razão social limpa, CNAE e atividade, filtros por categoria, perfil, região, empresa publicada, catálogo, avaliações.
 - **Contas:** cadastro e login com senha hash BCrypt, JWT, perfis de cliente, empreendedora e administrador, atualização de senha e registro de ciência dos termos no cadastro.
 - **Vínculo empresarial:** pedido de gestão por CNPJ, fila de comprovação e aprovação humana com registro de data e administrador responsável; impedir reivindicação duplicada; novos negócios passam por moderação.
 - **Gestão do negócio:** atualização de perfil, consentimento para exposição de contato comercial, upload de logomarca JPG/PNG/WebP, produtos, serviços, preços, estoque, equipe (papéis, vínculo familiar, habilidades e disponibilidade) e painel financeiro.
 - **Pedidos:** criação persistente, controle de estoque com transação, fluxo de confirmação, conclusão, cancelamento e estorno de estoque.
-- **PIX:** integração com API real do Mercado Pago, criação de cobrança, idempotência por pedido, consulta remota e notificação que reconcilia com a origem (não existe botão de simular pagamento). A integração fica indisponível sem credenciais oficiais.
+- **PIX:** integração separada com API real do Mercado Pago, criação de cobrança, idempotência por pedido, consulta remota e conciliação. A integração fica indisponível sem credenciais oficiais. Negócios fictícios aceitam exclusivamente o fluxo demonstrativo.
 - **Agendamentos:** solicitação de horário, confirmação, início, conclusão, recusa.
 - **Mensagens:** conversas privadas de cliente com empresa verificada.
 - **Comunidade:** posts, comentários, curtidas e avaliações vinculadas à contratação.

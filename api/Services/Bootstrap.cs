@@ -22,6 +22,7 @@ public static class Bootstrap {
   var hasOrderId=await db.Database.SqlQueryRaw<long>(@"SELECT COUNT(*) AS `Value` FROM information_schema.COLUMNS
      WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='Appointments' AND COLUMN_NAME='OrderId'").SingleAsync();
   if(hasOrderId==0)await db.Database.ExecuteSqlRawAsync(@"ALTER TABLE `Appointments` ADD COLUMN `OrderId` char(36) CHARACTER SET ascii COLLATE ascii_general_ci NULL");
+  await V3Schema.EnsureAsync(db);
   var cfg=scope.ServiceProvider.GetRequiredService<IConfiguration>();
   string? adminMail=cfg["Admin:Email"]?.Trim().ToLowerInvariant(),adminPwd=cfg["Admin:Password"];
   if(!string.IsNullOrWhiteSpace(adminMail)&&!string.IsNullOrWhiteSpace(adminPwd)&&!await db.Users.AnyAsync(x=>x.Email==adminMail)){
@@ -29,6 +30,7 @@ public static class Bootstrap {
    db.Users.Add(new AppUser{Name="Administração INOV ELAS",Email=adminMail,PasswordHash=Security.Hash(adminPwd),Role="admin"});
    await db.SaveChangesAsync();log.LogInformation("Conta administradora inicial criada");
   }
+  await DemoData.SeedAsync(db,cfg,log);
   var file=Path.Combine(app.Environment.ContentRootPath,"Data","empresas_importacao.json");
   if(!File.Exists(file)){log.LogWarning("Arquivo de importação ausente");return;}
   var json=await File.ReadAllTextAsync(file);

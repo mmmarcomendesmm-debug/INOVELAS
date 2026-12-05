@@ -2,11 +2,13 @@ using Microsoft.EntityFrameworkCore;
 namespace InovElas;
 public class AppUser {
  public Guid Id {get;set;}=Guid.NewGuid();public string Name {get;set;}="";
+ public string? Username {get;set;} public bool IsDemo {get;set;}=false;
  public string Email {get;set;}=""; public string PasswordHash {get;set;}="";
  public string Role {get;set;}="customer"; public bool IsActive {get;set;}=true;
  public DateTime CreatedAt {get;set;}=DateTime.UtcNow;public DateTime? TermsAcceptedAt {get;set;}
 }
 public class Company {
+ public string OperatorName {get;set;}=""; public bool IsDemo {get;set;}=false;
  public Guid Id {get;set;}=Guid.NewGuid(); public string Cnpj {get;set;}="";
  public string Name {get;set;}=""; public string Cnae {get;set;}="";
  public string Activity {get;set;}=""; public string OpenedAt {get;set;}=""; public string MeiStatus {get;set;}=""; public string RegistrationStatus {get;set;}=""; public string SecondaryCnaesJson {get;set;}="[]";
@@ -33,8 +35,18 @@ public class Listing {
  public string ImageUrl {get;set;}="";public bool Active {get;set;}=true;
  public DateTime CreatedAt {get;set;}=DateTime.UtcNow;
 }
-public class StaffMember {public Guid Id {get;set;}=Guid.NewGuid();public Guid CompanyId {get;set;}public string Name {get;set;}="";public string Title {get;set;}="";public string Relationship {get;set;}="";public string Skills {get;set;}="";public string Availability {get;set;}="available";public bool Active {get;set;}=true;}
+public class StaffMember {public string Gender {get;set;}="nao_informado";public string ImageUrl {get;set;}="";public string Biography {get;set;}="";public Guid Id {get;set;}=Guid.NewGuid();public Guid CompanyId {get;set;}public string Name {get;set;}="";public string Title {get;set;}="";public string Relationship {get;set;}="";public string Skills {get;set;}="";public string Availability {get;set;}="available";public bool Active {get;set;}=true;}
+public class PortfolioItem {
+ public Guid Id {get;set;}=Guid.NewGuid();public Guid CompanyId {get;set;}public Guid? StaffMemberId {get;set;}
+ public string Title {get;set;}="";public string Description {get;set;}="";public string MediaType {get;set;}="image";public string MediaUrl {get;set;}="";
+ public DateTime CreatedAt {get;set;}=DateTime.UtcNow;
+}
 public class CustomerOrder {
+ public bool IsDemo {get;set;}=false;
+ public Guid? PaymentReceiptId {get;set;} public string PaymentReceiptName {get;set;}="";
+ public string PaymentReceiptContentType {get;set;}="";public DateTime? PaymentReceiptUploadedAt {get;set;}
+ public string PaymentEvidenceStatus {get;set;}="none";
+
  public Guid Id {get;set;}=Guid.NewGuid();public Guid BuyerId {get;set;}public Guid CompanyId {get;set;}
  public string Status {get;set;}="pending";public string PaymentMethod {get;set;}="offline";
  public decimal Total {get;set;}public string ExternalPaymentId {get;set;}="";
@@ -56,14 +68,35 @@ public class CommunityPost {public Guid Id {get;set;}=Guid.NewGuid();public Guid
 public class PostLike {public Guid Id {get;set;}=Guid.NewGuid();public Guid PostId {get;set;}public Guid UserId {get;set;}}
 public class PostComment {public Guid Id {get;set;}=Guid.NewGuid();public Guid PostId {get;set;}public Guid UserId {get;set;}public string Body {get;set;}="";public DateTime CreatedAt {get;set;}=DateTime.UtcNow;}
 public class CompanyReview {public Guid Id {get;set;}=Guid.NewGuid();public Guid CompanyId {get;set;}public Guid UserId {get;set;}public int Stars {get;set;}public string Body {get;set;}="";public DateTime CreatedAt {get;set;}=DateTime.UtcNow;}
-public class AppDb(DbContextOptions<AppDb> options):DbContext(options) {
+public class AppDb(DbContextOptions<AppDb> options,IConfiguration configuration,IHttpContextAccessor http):DbContext(options) {
+ private bool DemoEnabled=>DemoData.Enabled(configuration);
+ private bool DemoOnly=>http.HttpContext?.User.FindFirst("is_demo")?.Value=="true";
  public DbSet<AppUser> Users=>Set<AppUser>();public DbSet<Company> Companies=>Set<Company>();public DbSet<CompanyClaim> Claims=>Set<CompanyClaim>();
+ public DbSet<PortfolioItem> Portfolio=>Set<PortfolioItem>();
  public DbSet<Listing> Listings=>Set<Listing>();public DbSet<CustomerFavorite> CustomerFavorites=>Set<CustomerFavorite>();public DbSet<StaffMember> Staff=>Set<StaffMember>();
  public DbSet<CustomerOrder> Orders=>Set<CustomerOrder>();public DbSet<OrderLine> OrderLines=>Set<OrderLine>();
  public DbSet<Appointment> Appointments=>Set<Appointment>();public DbSet<Conversation> Conversations=>Set<Conversation>();
  public DbSet<ChatMessage> Messages=>Set<ChatMessage>();public DbSet<CommunityPost> Posts=>Set<CommunityPost>();
  public DbSet<PostLike> Likes=>Set<PostLike>();public DbSet<PostComment> Comments=>Set<PostComment>();public DbSet<CompanyReview> Reviews=>Set<CompanyReview>();
  protected override void OnModelCreating(ModelBuilder b) {
+  b.Entity<AppUser>().HasQueryFilter(x=>(DemoEnabled||!x.IsDemo)&&(!DemoOnly||x.IsDemo));
+  b.Entity<Company>().HasQueryFilter(x=>(DemoEnabled||!x.IsDemo)&&(!DemoOnly||x.IsDemo));
+  b.Entity<CustomerOrder>().HasQueryFilter(x=>(DemoEnabled||!x.IsDemo)&&(!DemoOnly||x.IsDemo));
+  b.Entity<Listing>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
+  b.Entity<StaffMember>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
+  b.Entity<PortfolioItem>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
+  b.Entity<Appointment>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
+  b.Entity<Conversation>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
+  b.Entity<ChatMessage>().HasQueryFilter(x=>!DemoOnly||Conversations.Any(c=>c.Id==x.ConversationId));
+  b.Entity<CompanyClaim>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
+  b.Entity<CustomerFavorite>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
+  b.Entity<CompanyReview>().HasQueryFilter(x=>!DemoOnly||Companies.Any(c=>c.Id==x.CompanyId&&c.IsDemo));
+  b.Entity<CommunityPost>().HasQueryFilter(x=>!DemoOnly||Users.Any(u=>u.Id==x.UserId&&u.IsDemo));
+  b.Entity<PostLike>().HasQueryFilter(x=>!DemoOnly||Posts.Any(p=>p.Id==x.PostId));
+  b.Entity<PostComment>().HasQueryFilter(x=>!DemoOnly||Posts.Any(p=>p.Id==x.PostId));
+  b.Entity<AppUser>().HasIndex(x=>x.Username).IsUnique();b.Entity<AppUser>().Property(x=>x.Username).HasMaxLength(64);
+  b.Entity<PortfolioItem>().HasIndex(x=>x.CompanyId);
+
   b.Entity<AppUser>().HasIndex(x=>x.Email).IsUnique(); b.Entity<AppUser>().Property(x=>x.Email).HasMaxLength(254);
   b.Entity<Company>().HasIndex(x=>x.Cnpj).IsUnique();b.Entity<Company>().HasIndex(x=>x.Category);b.Entity<Company>().HasIndex(x=>x.Name);
   b.Entity<Company>().Property(x=>x.Cnpj).HasMaxLength(14);b.Entity<Company>().Property(x=>x.Category).HasMaxLength(100);
