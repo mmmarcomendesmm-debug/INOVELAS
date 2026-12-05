@@ -110,6 +110,8 @@ def main():
     checked('Acessos de administrador, prestadoras e usuários com perfis distintos')
     admin, seller, other_seller, buyer, other_buyer = [actors[x] for x in ['admin','prestadora1','prestadora2','usuario1','usuario2']]
     admin.call('/api/admin/summary')
+    for import_path in ['/api/admin/companies/import', '/api/admin/companies/import/']:
+        admin.call(import_path, 'POST', [], expected=(403,404))
     buyer.call('/api/admin/summary', expected=(403,))
     seller.call('/api/admin/summary', expected=(403,))
     own_companies = seller.call('/api/seller/companies')

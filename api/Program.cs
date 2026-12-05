@@ -506,7 +506,8 @@ auth.MapGet("/seller/analytics",async(Guid companyId,ClaimsPrincipal user,AppDb 
 var admin=auth.MapGroup("/admin").RequireAuthorization(p=>p.RequireRole("admin"));
 // Enable only during a controlled initial import; no private file enters the public repository.
 if(cfg.GetValue<bool>("Import:Enabled")){
- admin.MapPost("/companies/import",async(List<Bootstrap.SeedCompany> records,AppDb db,CancellationToken ct)=>{
+ admin.MapPost("/companies/import",async(List<Bootstrap.SeedCompany> records,ClaimsPrincipal user,AppDb db,CancellationToken ct)=>{
+  if(user.FindFirstValue("is_demo")=="true")return Results.Forbid();
   try{return Results.Ok(await CompanyImport.ImportAsync(db,records,ct));}
   catch(CompanyImport.ValidationException ex){return Results.BadRequest(new{error=ex.Message});}
  });

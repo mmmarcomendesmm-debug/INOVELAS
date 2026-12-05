@@ -26,5 +26,6 @@ RUN chmod 755 /usr/local/bin/railway-entrypoint
 ENV ASPNETCORE_URLS=http://[::]:8080
 ENV ASPNETCORE_ENVIRONMENT=Production
 ENV Storage__UploadsPath=/data/uploads
+ENV Storage__PrivatePath=/data/private-payments
 EXPOSE 8080
 ENTRYPOINT ["railway-entrypoint"]
