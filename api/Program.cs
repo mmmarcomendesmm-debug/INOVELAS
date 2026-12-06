@@ -38,7 +38,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
 builder.Services.AddCors(o=>o.AddPolicy("frontend",p=>p.WithOrigins(cfg["Frontend:Origin"]??"http://localhost:5173").AllowAnyHeader().AllowAnyMethod()));
 builder.Services.AddRateLimiter(o=>{
  o.RejectionStatusCode=429;
- o.AddPolicy("auth",ctx=>RateLimitPartition.GetFixedWindowLimiter(ctx.Connection.RemoteIpAddress?.ToString()??"unknown",_=>new FixedWindowRateLimiterOptions{PermitLimit=DemoData.Enabled(cfg)?60:12,Window=TimeSpan.FromMinutes(2),QueueLimit=0,AutoReplenishment=true}));
+ o.AddPolicy("auth",ctx=>RateLimitPartition.GetFixedWindowLimiter(ctx.Connection.RemoteIpAddress?.ToString()??"unknown",_=>new FixedWindowRateLimiterOptions{PermitLimit=DemoData.Enabled(cfg)?180:12,Window=TimeSpan.FromMinutes(2),QueueLimit=0,AutoReplenishment=true}));
  o.AddPolicy("public",ctx=>RateLimitPartition.GetFixedWindowLimiter(ctx.Connection.RemoteIpAddress?.ToString()??"unknown",_=>new FixedWindowRateLimiterOptions{PermitLimit=120,Window=TimeSpan.FromMinutes(1),QueueLimit=0,AutoReplenishment=true}));
 });
 builder.Services.Configure<FormOptions>(o=>o.MultipartBodyLengthLimit=31*1024*1024);
@@ -54,9 +54,16 @@ app.UseStaticFiles(new StaticFileOptions{FileProvider=new PhysicalFileProvider(u
 if(app.Environment.IsDevelopment()){app.UseSwagger();app.UseSwaggerUI();}
 app.MapGet("/api/health",async(AppDb db)=>{
  var connected=await db.Database.CanConnectAsync();
- return Results.Json(new{status=connected?"ok":"unavailable",service="inovelas-api",version="3.0.1",environment=cfg["App:Environment"]??"production",commit=cfg["RAILWAY_GIT_COMMIT_SHA"],database=connected?"connected":"unavailable",timestamp=DateTime.UtcNow},statusCode:connected?200:503);
+ return Results.Json(new{status=connected?"ok":"unavailable",service="inovelas-api",version="3.1.0",environment=cfg["App:Environment"]??"production",commit=cfg["RAILWAY_GIT_COMMIT_SHA"],database=connected?"connected":"unavailable",timestamp=DateTime.UtcNow},statusCode:connected?200:503);
 }).AllowAnonymous();
-app.MapGet("/api/config",(PixGateway gateway)=>Results.Ok(new{pixEnabled=gateway.Enabled,demoEnabled=DemoData.Enabled(cfg),demoNotice=DemoData.Enabled(cfg)?DemoData.Notice:null,demoStats=new{providers=10,professionals=50,customers=10},paymentMode=DemoData.Enabled(cfg)?"demo":gateway.Enabled?"pix":"offline"})).AllowAnonymous();
+app.MapGet("/api/config",async(PixGateway gateway,AppDb db)=>{
+ var demoEnabled=DemoData.Enabled(cfg);
+ var providers=demoEnabled?await db.Companies.CountAsync(c=>c.IsDemo&&c.IsPublished):0;
+ var professionals=demoEnabled?await db.Staff.CountAsync(s=>s.Active&&db.Companies.Any(c=>c.Id==s.CompanyId&&c.IsDemo&&c.IsPublished)):0;
+ var customers=demoEnabled?await db.Users.CountAsync(u=>u.IsDemo&&u.IsActive&&u.Role=="customer"):0;
+ var categories=demoEnabled?await db.Companies.Where(c=>c.IsDemo&&c.IsPublished).Select(c=>c.Category).Distinct().CountAsync():0;
+ return Results.Ok(new{pixEnabled=gateway.Enabled,demoEnabled,demoNotice=demoEnabled?DemoData.Notice:null,demoStats=new{providers,professionals,customers,categories},paymentMode=demoEnabled?"demo":gateway.Enabled?"pix":"offline"});
+}).AllowAnonymous();
 
 // AUTENTICAÇÃO
 app.MapPost("/api/auth/register",async (RegisterDto input,AppDb db,IConfiguration settings)=>{
@@ -240,6 +247,7 @@ auth.MapDelete("/seller/team/{id:guid}",async(Guid id,ClaimsPrincipal user,AppDb
 // Não aprova o horário nem a quitação: ambas dependem dos atores responsáveis.
 auth.MapPost("/checkout",async(CheckoutDto f,ClaimsPrincipal user,AppDb db,PixGateway gateway)=>{
  if(f.Quantity<1||f.Quantity>30||!new[]{"pix","offline","demo"}.Contains(f.PaymentMethod))return Results.BadRequest(new{error="Quantidade ou forma de pagamento inválida"});
+ if(!DemoPayments.Valid(f.PaymentMethod,f.DemoPaymentMethod))return Results.BadRequest(new{error="Selecione uma forma de pagamento demonstrativo válida"});
  if(f.PaymentMethod=="pix"&&!gateway.Enabled)return Results.BadRequest(new{error="PIX não habilitado. Selecione pagamento combinado"});
  await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
  await V3Routes.LockListingAsync(db,f.ListingId);
@@ -259,7 +267,7 @@ auth.MapPost("/checkout",async(CheckoutDto f,ClaimsPrincipal user,AppDb db,PixGa
  }else if(f.ScheduledAt!=null)return Results.BadRequest(new{error="Produtos não aceitam agendamento"});
  if(listing.Stock!=null&&listing.Stock<f.Quantity)return Results.BadRequest(new{error="Estoque insuficiente"});
  if(listing.Stock!=null)listing.Stock-=f.Quantity;
- var order=new CustomerOrder{BuyerId=user.UserId(),CompanyId=listing.CompanyId,IsDemo=c.IsDemo,Total=listing.Price*f.Quantity,PaymentMethod=f.PaymentMethod,
+ var order=new CustomerOrder{BuyerId=user.UserId(),CompanyId=listing.CompanyId,IsDemo=c.IsDemo,Total=listing.Price*f.Quantity,PaymentMethod=f.PaymentMethod,DemoPaymentMethod=c.IsDemo?DemoPayments.Normalize(f.DemoPaymentMethod):"",
    Status="pending",Lines=new List<OrderLine>{new(){ListingId=listing.Id,Name=listing.Name,Quantity=f.Quantity,UnitPrice=listing.Price}}};
  db.Orders.Add(order);
  Appointment? appointment=null;
@@ -275,6 +283,7 @@ auth.MapPost("/checkout",async(CheckoutDto f,ClaimsPrincipal user,AppDb db,PixGa
 auth.MapPost("/orders",async(CreateOrderDto f,ClaimsPrincipal user,AppDb db,PixGateway gateway)=>{
  if(f.PaymentMethod=="pix"&&!gateway.Enabled)return Results.BadRequest(new{error="PIX ainda não configurado pela administração. Escolha pagamento combinado."});
  if(f.Quantity<1||f.Quantity>30||!new[]{"offline","pix","demo"}.Contains(f.PaymentMethod))return Results.BadRequest();
+ if(!DemoPayments.Valid(f.PaymentMethod,f.DemoPaymentMethod))return Results.BadRequest(new{error="Selecione uma forma de pagamento demonstrativo válida"});
  await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
  await V3Routes.LockListingAsync(db,f.ListingId);
  var l=await db.Listings.FirstOrDefaultAsync(x=>x.Id==f.ListingId&&x.Active);
@@ -287,7 +296,7 @@ auth.MapPost("/orders",async(CreateOrderDto f,ClaimsPrincipal user,AppDb db,PixG
  if(!company.IsDemo&&(f.PaymentMethod=="demo"||user.FindFirstValue("is_demo")=="true"))return Results.BadRequest(new{error="Demonstração disponível somente para negócios fictícios"});
  if(l.Stock!=null&&l.Stock<f.Quantity)return Results.BadRequest(new{error="Estoque insuficiente"});
  if(l.Stock!=null)l.Stock-=f.Quantity;
- var total=l.Price*f.Quantity;var order=new CustomerOrder{BuyerId=user.UserId(),CompanyId=l.CompanyId,IsDemo=company.IsDemo,Total=total,PaymentMethod=f.PaymentMethod,Status="pending",Lines=new List<OrderLine>{new(){ListingId=l.Id,Name=l.Name,Quantity=f.Quantity,UnitPrice=l.Price}}};
+ var total=l.Price*f.Quantity;var order=new CustomerOrder{BuyerId=user.UserId(),CompanyId=l.CompanyId,IsDemo=company.IsDemo,Total=total,PaymentMethod=f.PaymentMethod,DemoPaymentMethod=company.IsDemo?DemoPayments.Normalize(f.DemoPaymentMethod):"",Status="pending",Lines=new List<OrderLine>{new(){ListingId=l.Id,Name=l.Name,Quantity=f.Quantity,UnitPrice=l.Price}}};
  db.Orders.Add(order);await db.SaveChangesAsync();await tx.CommitAsync();
  return Results.Ok(new{order.Id,order.Status,order.Total,order.PaymentMethod});
 });
@@ -572,8 +581,8 @@ record ListingDto(Guid CompanyId,string Name,string? Description,string Kind,dec
 record ListingUpdateDto(string Name,string? Description,decimal Price,int? Stock,string? ImageUrl,bool Active);
 record StaffDto(Guid CompanyId,string Name,string? Title,string? Relationship,string? Skills,string? Gender=null,string? ImageUrl=null,string? Biography=null,string? Availability=null);
 record StaffAvailabilityDto(string Availability);
-record CreateOrderDto(Guid ListingId,int Quantity,string PaymentMethod);
-record CheckoutDto(Guid ListingId,int Quantity,string PaymentMethod,DateTime? ScheduledAt,string? Notes);
+record CreateOrderDto(Guid ListingId,int Quantity,string PaymentMethod,string? DemoPaymentMethod=null);
+record CheckoutDto(Guid ListingId,int Quantity,string PaymentMethod,DateTime? ScheduledAt,string? Notes,string? DemoPaymentMethod=null);
 record OrderStatusDto(string Status);
 record CreateAppointmentDto(Guid CompanyId,Guid ListingId,DateTime ScheduledAt,string? Notes);
 record AppointmentStatusDto(string Status);

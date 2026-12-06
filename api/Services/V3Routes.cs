@@ -53,6 +53,17 @@ public static class V3Routes {
   auth.MapPost("/uploads/image",async(HttpRequest request,ClaimsPrincipal user,AppDb db)=>await UploadMedia(request,user,db,uploadRoot,false)).DisableAntiforgery().RequireRateLimiting("public");
   auth.MapPost("/uploads/media",async(HttpRequest request,ClaimsPrincipal user,AppDb db)=>await UploadMedia(request,user,db,uploadRoot,true)).DisableAntiforgery().RequireRateLimiting("public");
 
+  auth.MapGet("/orders/{id:guid}/demo-payment-code",async(Guid id,ClaimsPrincipal user,AppDb db,IConfiguration cfg,HttpResponse response)=>{
+   if(!DemoData.Enabled(cfg))return Results.NotFound();
+   var order=await db.Orders.AsNoTracking().FirstOrDefaultAsync(x=>x.Id==id);if(order==null)return Results.NotFound();
+   var company=await db.Companies.FindAsync(order.CompanyId);
+   if(order.BuyerId!=user.UserId()&&(company==null||!Security.Owns(user,company)))return Results.Forbid();
+   if(!order.IsDemo||order.PaymentMethod!="demo"||company==null||!company.IsDemo||DemoPayments.Normalize(order.DemoPaymentMethod)!="pix")return Results.BadRequest(new{error="QR Code demonstrativo disponível somente para pedidos com Pix de teste"});
+   if(order.Status=="cancelled"||order.Status=="payment_failed")return Results.BadRequest(new{error="Pedido encerrado: QR Code indisponível"});
+   response.Headers.CacheControl="private, no-store";
+   return Results.Ok(new{order.Id,order.Total,order.Status,isDemo=true,paymentMethod="pix",code=DemoPayments.Code(order),notice="QR Code de demonstração. Não é um Pix bancário e não movimenta dinheiro."});
+  });
+
   auth.MapPost("/orders/{id:guid}/simulate-payment",async(Guid id,ClaimsPrincipal user,AppDb db,IConfiguration cfg)=>{
    if(!DemoData.Enabled(cfg))return Results.NotFound();
    await using var tx=await db.Database.BeginTransactionAsync(System.Data.IsolationLevel.ReadCommitted);
@@ -63,7 +74,7 @@ public static class V3Routes {
    if(!CanSubmitReceipt(order))return Results.BadRequest(new{error="Pedido indisponível para novo comprovante"});
    if(order.PaymentReceiptId!=null)return Results.Ok(new{order.Id,order.PaymentEvidenceStatus,order.PaymentReceiptId,order.PaymentReceiptName,message="Comprovante demonstrativo já enviado; aguarde a responsável"});
    var proofId=Guid.NewGuid();var filePath=Path.Combine(privateRoot,proofId.ToString("N"));
-   var receipt=$"INOV ELAS - COMPROVANTE FICTÍCIO\nSIMULAÇÃO SEM VALOR FINANCEIRO OU FISCAL\n\nPedido: {order.Id}\nNegócio fictício: {company.Name}\nValor demonstrativo: R$ {order.Total.ToString("F2",System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))}\nData: {DateTime.UtcNow:O}\n\nNenhuma transferência, PIX ou cobrança real foi executada.\nEste arquivo demonstra o envio de um comprovante.\nA responsável ainda precisa confirmar o recebimento simulado no painel.\n";
+   var receipt=$"INOV ELAS - COMPROVANTE FICTÍCIO\nSIMULAÇÃO SEM VALOR FINANCEIRO OU FISCAL\n\nPedido: {order.Id}\nNegócio fictício: {company.Name}\nForma escolhida: {DemoPayments.Label(order.DemoPaymentMethod)}\nValor demonstrativo: R$ {order.Total.ToString("F2",System.Globalization.CultureInfo.GetCultureInfo("pt-BR"))}\nData: {DateTime.UtcNow:O}\n\nNenhuma transferência, PIX ou cobrança real foi executada.\nEste arquivo demonstra o envio de um comprovante.\nA responsável ainda precisa confirmar o recebimento simulado no painel.\n";
    await File.WriteAllTextAsync(filePath,receipt,Encoding.UTF8);
    try{order.PaymentReceiptId=proofId;order.PaymentReceiptName="comprovante-simulado-inovelas.txt";order.PaymentReceiptContentType="text/plain; charset=utf-8";order.PaymentReceiptUploadedAt=DateTime.UtcNow;order.PaymentEvidenceStatus="submitted";await db.SaveChangesAsync();await tx.CommitAsync();}
    catch{File.Delete(filePath);throw;}

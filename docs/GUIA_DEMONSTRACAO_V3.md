@@ -1,6 +1,6 @@
 # INOV ELAS - Manual de demonstração V3
 
-**Versão:** 3.0.1. **Ambiente:** testes. **Base:** dezembro de 2026.
+**Versão:** 3.1.0. **Ambiente:** testes. **Base:** dezembro de 2026.
 
 **Endereço:** [https://inovelas-testes.up.railway.app](https://inovelas-testes.up.railway.app)
 
@@ -10,7 +10,9 @@ A mulher é a responsável pelo negócio e gerencia uma equipe de mulheres e hom
 
 **DEMONSTRAÇÃO:** pessoas, negócios, equipes, vínculos, portfólios, valores e transações são fictícios. As fotografias são ilustrativas e não estabelecem vínculo das pessoas retratadas com os cadastros. A simulação não cria cobrança, PIX válido, débito ou transferência real.
 
-A base contém 21 contas (um administrador, dez prestadoras e dez usuários), dez negócios, cinquenta profissionais (trinta mulheres e vinte homens, incluindo as dez gestoras), cinquenta ofertas de serviços e cinquenta itens de portfólio de exemplo. Cada negócio começa com cinco integrantes, cinco serviços e cinco itens de portfólio. Os cinquenta retratos são distintos. Os itens de portfólio reutilizam sete fotografias de atividades e ambientes, conforme o segmento, e não representam cinquenta trabalhos fotografados.
+A base contém **50 cadastros independentes de prestadoras, distribuídos em dez categorias, com cinco negócios em cada categoria**. Há 61 contas: um administrador, cinquenta prestadoras e dez clientes. As dez equipes originais mantêm cinco integrantes cada; os quarenta negócios adicionais têm a própria responsável como profissional. São noventa profissionais, noventa ofertas de serviços e noventa itens de portfólio. Cada cadastro possui nome, responsável, categoria, apresentação, imagem ilustrativa, serviço, preço e portfólio. As fotografias podem se repetir e não representam pessoas ou trabalhos reais.
+
+O catálogo mostra o total de resultados e permite navegar pelas páginas ou selecionar uma categoria. Cada filtro de categoria apresenta os cinco negócios correspondentes na base inicial.
 
 ## 1. Todos os acessos
 
@@ -29,6 +31,46 @@ Use letras minúsculas, sem espaços e sem acento. A senha é igual ao login. O 
 | Prestadora | `prestadora8` | `prestadora8` | Helena Martins |
 | Prestadora | `prestadora9` | `prestadora9` | Irene Souza |
 | Prestadora | `prestadora10` | `prestadora10` | Juliana Pereira |
+| Prestadora | `prestadora11` | `prestadora11` | Larissa Tavares |
+| Prestadora | `prestadora12` | `prestadora12` | Maristela Ramos |
+| Prestadora | `prestadora13` | `prestadora13` | Nádia Ribeiro |
+| Prestadora | `prestadora14` | `prestadora14` | Olívia Barros |
+| Prestadora | `prestadora15` | `prestadora15` | Patrícia Azevedo |
+| Prestadora | `prestadora16` | `prestadora16` | Renata Lima |
+| Prestadora | `prestadora17` | `prestadora17` | Sílvia Moraes |
+| Prestadora | `prestadora18` | `prestadora18` | Tânia Freitas |
+| Prestadora | `prestadora19` | `prestadora19` | Valéria Campos |
+| Prestadora | `prestadora20` | `prestadora20` | Wanda Pimentel |
+| Prestadora | `prestadora21` | `prestadora21` | Yara Monteiro |
+| Prestadora | `prestadora22` | `prestadora22` | Zélia Carvalho |
+| Prestadora | `prestadora23` | `prestadora23` | Adriana Moreira |
+| Prestadora | `prestadora24` | `prestadora24` | Bianca Duarte |
+| Prestadora | `prestadora25` | `prestadora25` | Cecília Nunes |
+| Prestadora | `prestadora26` | `prestadora26` | Débora Silveira |
+| Prestadora | `prestadora27` | `prestadora27` | Emanuelle Cardoso |
+| Prestadora | `prestadora28` | `prestadora28` | Fernanda Lopes |
+| Prestadora | `prestadora29` | `prestadora29` | Geovana Araújo |
+| Prestadora | `prestadora30` | `prestadora30` | Heloísa Batista |
+| Prestadora | `prestadora31` | `prestadora31` | Isabela Teixeira |
+| Prestadora | `prestadora32` | `prestadora32` | Jaqueline Moura |
+| Prestadora | `prestadora33` | `prestadora33` | Kelly Maciel |
+| Prestadora | `prestadora34` | `prestadora34` | Letícia Fonseca |
+| Prestadora | `prestadora35` | `prestadora35` | Márcia Neves |
+| Prestadora | `prestadora36` | `prestadora36` | Natália Figueiredo |
+| Prestadora | `prestadora37` | `prestadora37` | Paula Siqueira |
+| Prestadora | `prestadora38` | `prestadora38` | Quitéria Reis |
+| Prestadora | `prestadora39` | `prestadora39` | Rafaela Brito |
+| Prestadora | `prestadora40` | `prestadora40` | Simone Farias |
+| Prestadora | `prestadora41` | `prestadora41` | Tatiane Coelho |
+| Prestadora | `prestadora42` | `prestadora42` | Úrsula Pinheiro |
+| Prestadora | `prestadora43` | `prestadora43` | Vanessa Rocha |
+| Prestadora | `prestadora44` | `prestadora44` | Aline Guimarães |
+| Prestadora | `prestadora45` | `prestadora45` | Beatriz Mesquita |
+| Prestadora | `prestadora46` | `prestadora46` | Cláudia Rezende |
+| Prestadora | `prestadora47` | `prestadora47` | Daniela Assunção |
+| Prestadora | `prestadora48` | `prestadora48` | Estela Viana |
+| Prestadora | `prestadora49` | `prestadora49` | Flávia Santana |
+| Prestadora | `prestadora50` | `prestadora50` | Graça Albuquerque |
 | Usuário | `usuario1` | `usuario1` | Adriana Lima |
 | Usuário | `usuario2` | `usuario2` | Beatriz Cardoso |
 | Usuário | `usuario3` | `usuario3` | Cristina Ramos |
@@ -62,11 +104,13 @@ Escolha **Reparo de torneira ou pequeno vazamento**, cuja descrição apresenta 
 
 ### 5. Registre a contratação
 
-Revise o serviço, o horário solicitado e o total. Clique em **Confirmar contratação**. O pedido e a solicitação de atendimento ficam registrados; a prestadora ainda precisa aceitar o horário.
+Revise o serviço, o horário solicitado e o total. Na etapa de pagamento, escolha **Pix de demonstração**, **Cartão no atendimento**, **Dinheiro no atendimento** ou **Combinar com a prestadora**. A escolha fica salva no pedido. Clique em **Confirmar contratação**. O pedido e a solicitação de atendimento ficam registrados; a prestadora ainda precisa aceitar o horário.
 
 ### 6. Simule o pagamento
 
-Abra **Acompanhar pedido** ou **Minhas contratações**. Clique em **Simular pagamento e enviar comprovante**. O sistema gera um comprovante de teste em TXT e o anexa ao pedido. Não há transferência de dinheiro.
+Se escolheu **Pix de demonstração**, o QR Code de teste aparece após registrar a contratação, junto ao valor e à identificação do pedido. Use **Copiar código de teste** para copiar o conteúdo. O QR pode ser lido como texto para conferir esses dados, mas não é um Pix bancário e não funciona para transferências em aplicativos de banco.
+
+Abra **Acompanhar pedido** ou **Minhas contratações**. O botão **Exibir QR Code de teste** reabre o mesmo código. Clique em **Simular pagamento e enviar comprovante**. O sistema gera um comprovante de teste em TXT e o anexa ao pedido. Não há transferência de dinheiro.
 
 ### 7. Confira como prestadora
 
@@ -251,16 +295,80 @@ Os valores abaixo são fictícios. Materiais, deslocamento, duração e escopo n
 | Roberto Pereira | Masculino | Montador de eventos | Marido | Montagem de mobiliário de festa | R$ 180,00 |
 | Diego Pereira | Masculino | Fotógrafo | Filho | Cobertura fotográfica de uma hora | R$ 220,00 |
 
+### Prestadoras 11 a 50 — novos cadastros independentes
+
+Cada negócio abaixo tem conta própria, perfil público, a responsável cadastrada na equipe, um serviço com preço e um item de portfólio ilustrativo.
+
+| Login | Negócio | Categoria | Responsável | Serviço de exemplo | Preço fictício |
+|---|---|---|---|---|---:|
+| prestadora11 | Larissa Luz e Instalações | Manutenção residencial | Larissa Tavares | Instalação de luminária simples | R$ 95,00 |
+| prestadora12 | Maristela Elétrica Residencial | Manutenção residencial | Maristela Ramos | Troca de tomada ou interruptor | R$ 85,00 |
+| prestadora13 | Nádia Casa Iluminada | Manutenção residencial | Nádia Ribeiro | Instalação de ventilador de teto | R$ 170,00 |
+| prestadora14 | Olívia Manutenção do Lar | Manutenção residencial | Olívia Barros | Revisão de iluminação de três cômodos | R$ 130,00 |
+| prestadora15 | Patrícia Cachos e Charme | Beleza e bem-estar | Patrícia Azevedo | Corte e definição de cachos | R$ 110,00 |
+| prestadora16 | Renata Tranças e Estilo | Beleza e bem-estar | Renata Lima | Trança embutida com finalização | R$ 120,00 |
+| prestadora17 | Sílvia Escova e Beleza | Beleza e bem-estar | Sílvia Moraes | Lavagem e escova para cabelo médio | R$ 75,00 |
+| prestadora18 | Tânia Penteados | Beleza e bem-estar | Tânia Freitas | Penteado para evento social | R$ 145,00 |
+| prestadora19 | Valéria Panelas do Pará | Alimentação | Valéria Campos | Preparo de almoço para quatro pessoas | R$ 190,00 |
+| prestadora20 | Wanda Doces Caseiros | Alimentação | Wanda Pimentel | Preparo de cinquenta brigadeiros | R$ 85,00 |
+| prestadora21 | Yara Marmitas com Afeto | Alimentação | Yara Monteiro | Preparo de cinco marmitas caseiras | R$ 100,00 |
+| prestadora22 | Zélia Salgados Artesanais | Alimentação | Zélia Carvalho | Preparo de cinquenta salgados de festa | R$ 95,00 |
+| prestadora23 | Adriana Verde em Casa | Jardinagem | Adriana Moreira | Manutenção de jardim pequeno | R$ 135,00 |
+| prestadora24 | Bianca Vasos e Folhas | Jardinagem | Bianca Duarte | Replantio de até quatro vasos | R$ 90,00 |
+| prestadora25 | Cecília Horta na Varanda | Jardinagem | Cecília Nunes | Montagem de horta em três jardineiras | R$ 160,00 |
+| prestadora26 | Débora Jardim Cuidado | Jardinagem | Débora Silveira | Limpeza e renovação de canteiro | R$ 115,00 |
+| prestadora27 | Emanuelle Moda Sob Medida | Moda e costura | Emanuelle Cardoso | Confecção de saia simples sob medida | R$ 145,00 |
+| prestadora28 | Fernanda Ateliê de Blusas | Moda e costura | Fernanda Lopes | Confecção de blusa básica sob medida | R$ 125,00 |
+| prestadora29 | Geovana Vestidos e Afeto | Moda e costura | Geovana Araújo | Confecção de vestido simples sob medida | R$ 240,00 |
+| prestadora30 | Heloísa Costura do Dia | Moda e costura | Heloísa Batista | Confecção de avental personalizado | R$ 70,00 |
+| prestadora31 | Isabela Limpeza do Lar | Limpeza e organização | Isabela Teixeira | Limpeza residencial por três horas | R$ 125,00 |
+| prestadora32 | Jaqueline Casa Preparada | Limpeza e organização | Jaqueline Moura | Limpeza de apartamento antes da mudança | R$ 220,00 |
+| prestadora33 | Kelly Escritório Limpo | Limpeza e organização | Kelly Maciel | Limpeza de pequeno escritório | R$ 140,00 |
+| prestadora34 | Letícia Cuidado com a Casa | Limpeza e organização | Letícia Fonseca | Limpeza de cozinha e área de serviço | R$ 150,00 |
+| prestadora35 | Márcia Computadores | Tecnologia e assistência | Márcia Neves | Diagnóstico de computador de mesa | R$ 80,00 |
+| prestadora36 | Natália Notebook em Dia | Tecnologia e assistência | Natália Figueiredo | Limpeza preventiva de notebook | R$ 150,00 |
+| prestadora37 | Paula Assistência Digital | Tecnologia e assistência | Paula Siqueira | Avaliação de teclado e mouse | R$ 65,00 |
+| prestadora38 | Quitéria PC Cuidado | Tecnologia e assistência | Quitéria Reis | Revisão preventiva de computador | R$ 120,00 |
+| prestadora39 | Rafaela Alvenaria | Construção e reformas | Rafaela Brito | Reparo de pequeno trecho de parede | R$ 210,00 |
+| prestadora40 | Simone Reformas do Lar | Construção e reformas | Simone Farias | Reparo de reboco em área pequena | R$ 190,00 |
+| prestadora41 | Tatiane Mãos à Obra | Construção e reformas | Tatiane Coelho | Vistoria de reparos em muro residencial | R$ 95,00 |
+| prestadora42 | Úrsula Pequenas Obras | Construção e reformas | Úrsula Pinheiro | Diária de pequenos reparos de alvenaria | R$ 280,00 |
+| prestadora43 | Vanessa Estética e Cuidado | Cuidados pessoais | Vanessa Rocha | Cuidados faciais superficiais | R$ 95,00 |
+| prestadora44 | Aline Sobrancelhas | Cuidados pessoais | Aline Guimarães | Design simples de sobrancelhas | R$ 45,00 |
+| prestadora45 | Beatriz Momento de Cuidado | Cuidados pessoais | Beatriz Mesquita | Hidratação estética das mãos | R$ 55,00 |
+| prestadora46 | Cláudia Estética Natural | Cuidados pessoais | Cláudia Rezende | Sessão de cuidados estéticos faciais | R$ 105,00 |
+| prestadora47 | Daniela Celebrações | Eventos e decoração | Daniela Assunção | Planejamento de festa de aniversário | R$ 250,00 |
+| prestadora48 | Estela Receber Bem | Eventos e decoração | Estela Viana | Coordenação de recepção por três horas | R$ 230,00 |
+| prestadora49 | Flávia Festas em Família | Eventos e decoração | Flávia Santana | Organização de pequena festa familiar | R$ 280,00 |
+| prestadora50 | Graça Encontros e Eventos | Eventos e decoração | Graça Albuquerque | Planejamento de encontro empresarial | R$ 320,00 |
+
+### Distribuição por categoria
+
+| Categoria | Negócios |
+|---|---:|
+| Manutenção residencial | 5 |
+| Beleza e bem-estar | 5 |
+| Alimentação | 5 |
+| Jardinagem | 5 |
+| Moda e costura | 5 |
+| Limpeza e organização | 5 |
+| Tecnologia e assistência | 5 |
+| Construção e reformas | 5 |
+| Cuidados pessoais | 5 |
+| Eventos e decoração | 5 |
+| **Total** | **50** |
+
 ## 6. Roteiro de conferência
 
 Esta lista é um roteiro para testar, não uma declaração de que todas as verificações foram concluídas.
 
 - [ ] Entrar como admin, prestadora1 e usuario1; conferir que cada acesso apresenta o perfil correto.
-- [ ] Consultar as dez prestadoras; conferir cinco profissionais por equipe e cinquenta profissionais no conjunto.
+- [ ] Consultar as cinquenta prestadoras, com cinco negócios em cada categoria; conferir noventa profissionais no conjunto (dez equipes originais de cinco pessoas e quarenta negócios com uma profissional).
 - [ ] Identificar a mulher responsável, os vínculos familiares, as funções e o sexo/gênero de cada integrante.
 - [ ] Testar busca, perfil, tabela de preços, fotos ilustrativas e portfólio.
 - [ ] Enviar uma mensagem com usuario1 e responder com prestadora1; voltar ao cliente e conferir a conversa.
 - [ ] Solicitar um horário futuro, revisar o valor e criar a contratação; verificar o pedido e a agenda.
+- [ ] Conferir as quatro formas de pagamento e o QR Code do Pix de demonstração; copiar o código e reabri-lo em Minhas contratações.
 - [ ] Simular o pagamento e baixar o comprovante; conferir que ainda aguarda a análise da prestadora.
 - [ ] Confirmar a simulação com a prestadora e voltar ao usuário para verificar a atualização.
 - [ ] Iniciar e concluir o atendimento pela agenda; encerrar o pedido depois da conferência do pagamento e consultar o histórico como cliente.
@@ -273,7 +381,7 @@ Esta lista é um roteiro para testar, não uma declaração de que todas as veri
 
 Não há meio de cobrança real ativado para os cadastros fictícios. Receber dinheiro pela plataforma exige configurar o provedor, a conta recebedora e a confirmação financeira, e testar a integração antes de liberar transações reais.
 
-Cada usuarioN possui uma conversa inicial com a prestadoraN correspondente: dez conversas e vinte mensagens ao todo. Pedidos e agendamentos são criados durante o teste. O conjunto inicial não inventa contratações já realizadas; os cadastros anteriores são preservados.
+As cinquenta prestadoras têm conversas iniciais distribuídas entre os dez usuários: cinquenta conversas e cem mensagens ao todo. As dez conversas originais mantêm seus identificadores e participantes. Pedidos e agendamentos são criados durante o teste. O conjunto inicial não inventa contratações já realizadas; os cadastros anteriores são preservados.
 
 ## Referências
 

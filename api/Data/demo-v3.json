@@ -1,5 +1,5 @@
 {
-  "version": "inovelas-demo-v3-2026-12",
+  "version": "inovelas-demo-v3-50-prestadoras-2026-12",
   "notice": "DEMONSTRAÇÃO: pessoas, negócios, portfólios, valores e transações fictícios; fotografias ilustrativas.",
   "companies": [
     {
@@ -629,6 +629,926 @@
           "biography": "Perfil fictício de fotógrafo, integrante da equipe gerenciada por Juliana Pereira. Atua em Vila dos Cabanos, Barcarena. Foto ilustrativa.",
           "service": "Cobertura fotográfica de uma hora",
           "price": 220
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "manager": "Larissa Tavares",
+      "name": "Larissa Luz e Instalações",
+      "category": "Manutenção residencial",
+      "cnae": "4321500",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-11.jpg",
+      "portfolioUrl": "/demo/portfolio/maintenance.jpg",
+      "description": "Cadastro fictício independente administrado por Larissa Tavares, em Vila dos Cabanos, Barcarena. Instalação de luminárias e revisão de pontos de iluminação, com atendimento agendado e descrição prévia do serviço. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Larissa Tavares",
+          "gender": "feminino",
+          "title": "Eletricista",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-11.jpg",
+          "biography": "Larissa Tavares é a profissional e responsável por este negócio fictício de manutenção residencial, em Vila dos Cabanos, Barcarena. Instalação de luminárias e revisão de pontos de iluminação, com atendimento agendado e descrição prévia do serviço. Perfil de demonstração e foto ilustrativa.",
+          "service": "Instalação de luminária simples",
+          "price": 95
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "manager": "Maristela Ramos",
+      "name": "Maristela Elétrica Residencial",
+      "category": "Manutenção residencial",
+      "cnae": "4321500",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-12.jpg",
+      "portfolioUrl": "/demo/portfolio/maintenance.jpg",
+      "description": "Cadastro fictício independente administrado por Maristela Ramos, em Centro, Barcarena. Pequenos reparos elétricos residenciais, troca de tomadas e interruptores e organização dos materiais antes da visita. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Maristela Ramos",
+          "gender": "feminino",
+          "title": "Eletricista",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-12.jpg",
+          "biography": "Maristela Ramos é a profissional e responsável por este negócio fictício de manutenção residencial, em Centro, Barcarena. Pequenos reparos elétricos residenciais, troca de tomadas e interruptores e organização dos materiais antes da visita. Perfil de demonstração e foto ilustrativa.",
+          "service": "Troca de tomada ou interruptor",
+          "price": 85
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "manager": "Nádia Ribeiro",
+      "name": "Nádia Casa Iluminada",
+      "category": "Manutenção residencial",
+      "cnae": "4321500",
+      "neighborhood": "Pioneiro",
+      "imageUrl": "/demo/people/women-13.jpg",
+      "portfolioUrl": "/demo/portfolio/maintenance.jpg",
+      "description": "Cadastro fictício independente administrado por Nádia Ribeiro, em Pioneiro, Barcarena. Atendimento para instalação de ventiladores e acessórios elétricos, com avaliação das condições do ponto existente. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Nádia Ribeiro",
+          "gender": "feminino",
+          "title": "Instaladora elétrica",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-13.jpg",
+          "biography": "Nádia Ribeiro é a profissional e responsável por este negócio fictício de manutenção residencial, em Pioneiro, Barcarena. Atendimento para instalação de ventiladores e acessórios elétricos, com avaliação das condições do ponto existente. Perfil de demonstração e foto ilustrativa.",
+          "service": "Instalação de ventilador de teto",
+          "price": 170
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "manager": "Olívia Barros",
+      "name": "Olívia Manutenção do Lar",
+      "category": "Manutenção residencial",
+      "cnae": "4321500",
+      "neighborhood": "Vila do Conde",
+      "imageUrl": "/demo/people/women-14.jpg",
+      "portfolioUrl": "/demo/portfolio/maintenance.jpg",
+      "description": "Cadastro fictício independente administrado por Olívia Barros, em Vila do Conde, Barcarena. Vistoria de pontos de iluminação e planejamento de pequenos serviços elétricos para o dia a dia da casa. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Olívia Barros",
+          "gender": "feminino",
+          "title": "Técnica de manutenção",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-14.jpg",
+          "biography": "Olívia Barros é a profissional e responsável por este negócio fictício de manutenção residencial, em Vila do Conde, Barcarena. Vistoria de pontos de iluminação e planejamento de pequenos serviços elétricos para o dia a dia da casa. Perfil de demonstração e foto ilustrativa.",
+          "service": "Revisão de iluminação de três cômodos",
+          "price": 130
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "manager": "Patrícia Azevedo",
+      "name": "Patrícia Cachos e Charme",
+      "category": "Beleza e bem-estar",
+      "cnae": "9602501",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-15.jpg",
+      "portfolioUrl": "/demo/portfolio/beauty.jpg",
+      "description": "Cadastro fictício independente administrado por Patrícia Azevedo, em Centro, Barcarena. Cuidados com cabelos cacheados, corte, finalização e orientação de manutenção combinados durante o agendamento. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Patrícia Azevedo",
+          "gender": "feminino",
+          "title": "Cabeleireira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-15.jpg",
+          "biography": "Patrícia Azevedo é a profissional e responsável por este negócio fictício de beleza e bem-estar, em Centro, Barcarena. Cuidados com cabelos cacheados, corte, finalização e orientação de manutenção combinados durante o agendamento. Perfil de demonstração e foto ilustrativa.",
+          "service": "Corte e definição de cachos",
+          "price": 110
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "manager": "Renata Lima",
+      "name": "Renata Tranças e Estilo",
+      "category": "Beleza e bem-estar",
+      "cnae": "9602501",
+      "neighborhood": "Pioneiro",
+      "imageUrl": "/demo/people/women-16.jpg",
+      "portfolioUrl": "/demo/portfolio/beauty.jpg",
+      "description": "Cadastro fictício independente administrado por Renata Lima, em Pioneiro, Barcarena. Penteados e tranças para ocasiões especiais, com conversa prévia para escolha do estilo e duração do atendimento. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Renata Lima",
+          "gender": "feminino",
+          "title": "Trancista",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-16.jpg",
+          "biography": "Renata Lima é a profissional e responsável por este negócio fictício de beleza e bem-estar, em Pioneiro, Barcarena. Penteados e tranças para ocasiões especiais, com conversa prévia para escolha do estilo e duração do atendimento. Perfil de demonstração e foto ilustrativa.",
+          "service": "Trança embutida com finalização",
+          "price": 120
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "manager": "Sílvia Moraes",
+      "name": "Sílvia Escova e Beleza",
+      "category": "Beleza e bem-estar",
+      "cnae": "9602501",
+      "neighborhood": "Vila do Conde",
+      "imageUrl": "/demo/people/women-17.jpg",
+      "portfolioUrl": "/demo/portfolio/beauty.jpg",
+      "description": "Cadastro fictício independente administrado por Sílvia Moraes, em Vila do Conde, Barcarena. Lavagem, escova e finalização, com organização do horário e avaliação do comprimento do cabelo no atendimento. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Sílvia Moraes",
+          "gender": "feminino",
+          "title": "Cabeleireira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-17.jpg",
+          "biography": "Sílvia Moraes é a profissional e responsável por este negócio fictício de beleza e bem-estar, em Vila do Conde, Barcarena. Lavagem, escova e finalização, com organização do horário e avaliação do comprimento do cabelo no atendimento. Perfil de demonstração e foto ilustrativa.",
+          "service": "Lavagem e escova para cabelo médio",
+          "price": 75
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "manager": "Tânia Freitas",
+      "name": "Tânia Penteados",
+      "category": "Beleza e bem-estar",
+      "cnae": "9602501",
+      "neighborhood": "Novo Horizonte",
+      "imageUrl": "/demo/people/women-18.jpg",
+      "portfolioUrl": "/demo/portfolio/beauty.jpg",
+      "description": "Cadastro fictício independente administrado por Tânia Freitas, em Novo Horizonte, Barcarena. Penteados para festas e celebrações, com referências de estilo no portfólio e preparação do atendimento por mensagem. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Tânia Freitas",
+          "gender": "feminino",
+          "title": "Penteadista",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-18.jpg",
+          "biography": "Tânia Freitas é a profissional e responsável por este negócio fictício de beleza e bem-estar, em Novo Horizonte, Barcarena. Penteados para festas e celebrações, com referências de estilo no portfólio e preparação do atendimento por mensagem. Perfil de demonstração e foto ilustrativa.",
+          "service": "Penteado para evento social",
+          "price": 145
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "manager": "Valéria Campos",
+      "name": "Valéria Panelas do Pará",
+      "category": "Alimentação",
+      "cnae": "5620104",
+      "neighborhood": "Pioneiro",
+      "imageUrl": "/demo/people/women-19.jpg",
+      "portfolioUrl": "/demo/portfolio/food.jpg",
+      "description": "Cadastro fictício independente administrado por Valéria Campos, em Pioneiro, Barcarena. Preparo de refeições familiares com referências da cozinha paraense; cardápio e ingredientes são combinados antes da visita. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Valéria Campos",
+          "gender": "feminino",
+          "title": "Cozinheira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-19.jpg",
+          "biography": "Valéria Campos é a profissional e responsável por este negócio fictício de alimentação, em Pioneiro, Barcarena. Preparo de refeições familiares com referências da cozinha paraense; cardápio e ingredientes são combinados antes da visita. Perfil de demonstração e foto ilustrativa.",
+          "service": "Preparo de almoço para quatro pessoas",
+          "price": 190
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "manager": "Wanda Pimentel",
+      "name": "Wanda Doces Caseiros",
+      "category": "Alimentação",
+      "cnae": "5620104",
+      "neighborhood": "Vila do Conde",
+      "imageUrl": "/demo/people/women-20.jpg",
+      "portfolioUrl": "/demo/portfolio/food.jpg",
+      "description": "Cadastro fictício independente administrado por Wanda Pimentel, em Vila do Conde, Barcarena. Doces caseiros para pequenas celebrações, com escolha de sabores, quantidade e apresentação antes da encomenda. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Wanda Pimentel",
+          "gender": "feminino",
+          "title": "Confeiteira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-20.jpg",
+          "biography": "Wanda Pimentel é a profissional e responsável por este negócio fictício de alimentação, em Vila do Conde, Barcarena. Doces caseiros para pequenas celebrações, com escolha de sabores, quantidade e apresentação antes da encomenda. Perfil de demonstração e foto ilustrativa.",
+          "service": "Preparo de cinquenta brigadeiros",
+          "price": 85
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "manager": "Yara Monteiro",
+      "name": "Yara Marmitas com Afeto",
+      "category": "Alimentação",
+      "cnae": "5620104",
+      "neighborhood": "Novo Horizonte",
+      "imageUrl": "/demo/people/women-21.jpg",
+      "portfolioUrl": "/demo/portfolio/food.jpg",
+      "description": "Cadastro fictício independente administrado por Yara Monteiro, em Novo Horizonte, Barcarena. Organização e preparo de refeições por encomenda, com combinação do cardápio, das porções e da forma de entrega. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Yara Monteiro",
+          "gender": "feminino",
+          "title": "Cozinheira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-21.jpg",
+          "biography": "Yara Monteiro é a profissional e responsável por este negócio fictício de alimentação, em Novo Horizonte, Barcarena. Organização e preparo de refeições por encomenda, com combinação do cardápio, das porções e da forma de entrega. Perfil de demonstração e foto ilustrativa.",
+          "service": "Preparo de cinco marmitas caseiras",
+          "price": 100
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "manager": "Zélia Carvalho",
+      "name": "Zélia Salgados Artesanais",
+      "category": "Alimentação",
+      "cnae": "5620104",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-22.jpg",
+      "portfolioUrl": "/demo/portfolio/food.jpg",
+      "description": "Cadastro fictício independente administrado por Zélia Carvalho, em Vila dos Cabanos, Barcarena. Salgados artesanais para encontros e festas, com escolha de recheios e combinação do horário de retirada. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Zélia Carvalho",
+          "gender": "feminino",
+          "title": "Salgadeira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-22.jpg",
+          "biography": "Zélia Carvalho é a profissional e responsável por este negócio fictício de alimentação, em Vila dos Cabanos, Barcarena. Salgados artesanais para encontros e festas, com escolha de recheios e combinação do horário de retirada. Perfil de demonstração e foto ilustrativa.",
+          "service": "Preparo de cinquenta salgados de festa",
+          "price": 95
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "manager": "Adriana Moreira",
+      "name": "Adriana Verde em Casa",
+      "category": "Jardinagem",
+      "cnae": "8130300",
+      "neighborhood": "Vila do Conde",
+      "imageUrl": "/demo/people/women-23.jpg",
+      "portfolioUrl": "/demo/portfolio/garden.jpg",
+      "description": "Cadastro fictício independente administrado por Adriana Moreira, em Vila do Conde, Barcarena. Manutenção de pequenos jardins, limpeza de canteiros e organização do cuidado periódico das plantas. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Adriana Moreira",
+          "gender": "feminino",
+          "title": "Jardineira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-23.jpg",
+          "biography": "Adriana Moreira é a profissional e responsável por este negócio fictício de jardinagem, em Vila do Conde, Barcarena. Manutenção de pequenos jardins, limpeza de canteiros e organização do cuidado periódico das plantas. Perfil de demonstração e foto ilustrativa.",
+          "service": "Manutenção de jardim pequeno",
+          "price": 135
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "manager": "Bianca Duarte",
+      "name": "Bianca Vasos e Folhas",
+      "category": "Jardinagem",
+      "cnae": "8130300",
+      "neighborhood": "Novo Horizonte",
+      "imageUrl": "/demo/people/women-24.jpg",
+      "portfolioUrl": "/demo/portfolio/garden.jpg",
+      "description": "Cadastro fictício independente administrado por Bianca Duarte, em Novo Horizonte, Barcarena. Replantio e organização de vasos, com escolha de substrato e orientação de cuidados ajustados ao ambiente. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Bianca Duarte",
+          "gender": "feminino",
+          "title": "Jardineira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-24.jpg",
+          "biography": "Bianca Duarte é a profissional e responsável por este negócio fictício de jardinagem, em Novo Horizonte, Barcarena. Replantio e organização de vasos, com escolha de substrato e orientação de cuidados ajustados ao ambiente. Perfil de demonstração e foto ilustrativa.",
+          "service": "Replantio de até quatro vasos",
+          "price": 90
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "manager": "Cecília Nunes",
+      "name": "Cecília Horta na Varanda",
+      "category": "Jardinagem",
+      "cnae": "8130300",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-25.jpg",
+      "portfolioUrl": "/demo/portfolio/garden.jpg",
+      "description": "Cadastro fictício independente administrado por Cecília Nunes, em Vila dos Cabanos, Barcarena. Montagem de pequenas hortas em varandas e quintais, com planejamento da disposição e dos cuidados de rega. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Cecília Nunes",
+          "gender": "feminino",
+          "title": "Cultivadora de hortas",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-25.jpg",
+          "biography": "Cecília Nunes é a profissional e responsável por este negócio fictício de jardinagem, em Vila dos Cabanos, Barcarena. Montagem de pequenas hortas em varandas e quintais, com planejamento da disposição e dos cuidados de rega. Perfil de demonstração e foto ilustrativa.",
+          "service": "Montagem de horta em três jardineiras",
+          "price": 160
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "manager": "Débora Silveira",
+      "name": "Débora Jardim Cuidado",
+      "category": "Jardinagem",
+      "cnae": "8130300",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-26.jpg",
+      "portfolioUrl": "/demo/portfolio/garden.jpg",
+      "description": "Cadastro fictício independente administrado por Débora Silveira, em Centro, Barcarena. Renovação de canteiros, retirada de folhas secas e organização das plantas para facilitar a manutenção do jardim. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Débora Silveira",
+          "gender": "feminino",
+          "title": "Jardineira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-26.jpg",
+          "biography": "Débora Silveira é a profissional e responsável por este negócio fictício de jardinagem, em Centro, Barcarena. Renovação de canteiros, retirada de folhas secas e organização das plantas para facilitar a manutenção do jardim. Perfil de demonstração e foto ilustrativa.",
+          "service": "Limpeza e renovação de canteiro",
+          "price": 115
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "manager": "Emanuelle Cardoso",
+      "name": "Emanuelle Moda Sob Medida",
+      "category": "Moda e costura",
+      "cnae": "1412601",
+      "neighborhood": "Novo Horizonte",
+      "imageUrl": "/demo/people/women-27.jpg",
+      "portfolioUrl": "/demo/portfolio/tailoring.jpg",
+      "description": "Cadastro fictício independente administrado por Emanuelle Cardoso, em Novo Horizonte, Barcarena. Confecção de peças sob medida, com escolha do modelo, tomada de medidas e prova combinada na agenda. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Emanuelle Cardoso",
+          "gender": "feminino",
+          "title": "Costureira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-27.jpg",
+          "biography": "Emanuelle Cardoso é a profissional e responsável por este negócio fictício de moda e costura, em Novo Horizonte, Barcarena. Confecção de peças sob medida, com escolha do modelo, tomada de medidas e prova combinada na agenda. Perfil de demonstração e foto ilustrativa.",
+          "service": "Confecção de saia simples sob medida",
+          "price": 145
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "manager": "Fernanda Lopes",
+      "name": "Fernanda Ateliê de Blusas",
+      "category": "Moda e costura",
+      "cnae": "1412601",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-28.jpg",
+      "portfolioUrl": "/demo/portfolio/tailoring.jpg",
+      "description": "Cadastro fictício independente administrado por Fernanda Lopes, em Vila dos Cabanos, Barcarena. Blusas sob medida para o cotidiano, com definição do tecido e do acabamento em conversa antes do atendimento. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Fernanda Lopes",
+          "gender": "feminino",
+          "title": "Costureira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-28.jpg",
+          "biography": "Fernanda Lopes é a profissional e responsável por este negócio fictício de moda e costura, em Vila dos Cabanos, Barcarena. Blusas sob medida para o cotidiano, com definição do tecido e do acabamento em conversa antes do atendimento. Perfil de demonstração e foto ilustrativa.",
+          "service": "Confecção de blusa básica sob medida",
+          "price": 125
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "manager": "Geovana Araújo",
+      "name": "Geovana Vestidos e Afeto",
+      "category": "Moda e costura",
+      "cnae": "1412601",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-29.jpg",
+      "portfolioUrl": "/demo/portfolio/tailoring.jpg",
+      "description": "Cadastro fictício independente administrado por Geovana Araújo, em Centro, Barcarena. Vestidos sob medida para pequenas celebrações, com referências de modelos e etapa de prova previamente agendada. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Geovana Araújo",
+          "gender": "feminino",
+          "title": "Costureira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-29.jpg",
+          "biography": "Geovana Araújo é a profissional e responsável por este negócio fictício de moda e costura, em Centro, Barcarena. Vestidos sob medida para pequenas celebrações, com referências de modelos e etapa de prova previamente agendada. Perfil de demonstração e foto ilustrativa.",
+          "service": "Confecção de vestido simples sob medida",
+          "price": 240
+        }
+      ]
+    },
+    {
+      "number": 30,
+      "manager": "Heloísa Batista",
+      "name": "Heloísa Costura do Dia",
+      "category": "Moda e costura",
+      "cnae": "1412601",
+      "neighborhood": "Pioneiro",
+      "imageUrl": "/demo/people/women-30.jpg",
+      "portfolioUrl": "/demo/portfolio/tailoring.jpg",
+      "description": "Cadastro fictício independente administrado por Heloísa Batista, em Pioneiro, Barcarena. Peças de vestuário funcionais e aventais sob medida, com seleção de tecido e personalização do acabamento. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Heloísa Batista",
+          "gender": "feminino",
+          "title": "Costureira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-30.jpg",
+          "biography": "Heloísa Batista é a profissional e responsável por este negócio fictício de moda e costura, em Pioneiro, Barcarena. Peças de vestuário funcionais e aventais sob medida, com seleção de tecido e personalização do acabamento. Perfil de demonstração e foto ilustrativa.",
+          "service": "Confecção de avental personalizado",
+          "price": 70
+        }
+      ]
+    },
+    {
+      "number": 31,
+      "manager": "Isabela Teixeira",
+      "name": "Isabela Limpeza do Lar",
+      "category": "Limpeza e organização",
+      "cnae": "8121400",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-1.jpg",
+      "portfolioUrl": "/demo/portfolio/cleaning.jpg",
+      "description": "Cadastro fictício independente administrado por Isabela Teixeira, em Vila dos Cabanos, Barcarena. Limpeza residencial agendada, com definição dos ambientes e combinação dos materiais necessários para o serviço. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Isabela Teixeira",
+          "gender": "feminino",
+          "title": "Profissional de limpeza",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-1.jpg",
+          "biography": "Isabela Teixeira é a profissional e responsável por este negócio fictício de limpeza e organização, em Vila dos Cabanos, Barcarena. Limpeza residencial agendada, com definição dos ambientes e combinação dos materiais necessários para o serviço. Perfil de demonstração e foto ilustrativa.",
+          "service": "Limpeza residencial por três horas",
+          "price": 125
+        }
+      ]
+    },
+    {
+      "number": 32,
+      "manager": "Jaqueline Moura",
+      "name": "Jaqueline Casa Preparada",
+      "category": "Limpeza e organização",
+      "cnae": "8121400",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-2.jpg",
+      "portfolioUrl": "/demo/portfolio/cleaning.jpg",
+      "description": "Cadastro fictício independente administrado por Jaqueline Moura, em Centro, Barcarena. Limpeza de ambientes antes da mudança, com lista de cômodos e prioridades definida na conversa de contratação. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Jaqueline Moura",
+          "gender": "feminino",
+          "title": "Profissional de limpeza",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-2.jpg",
+          "biography": "Jaqueline Moura é a profissional e responsável por este negócio fictício de limpeza e organização, em Centro, Barcarena. Limpeza de ambientes antes da mudança, com lista de cômodos e prioridades definida na conversa de contratação. Perfil de demonstração e foto ilustrativa.",
+          "service": "Limpeza de apartamento antes da mudança",
+          "price": 220
+        }
+      ]
+    },
+    {
+      "number": 33,
+      "manager": "Kelly Maciel",
+      "name": "Kelly Escritório Limpo",
+      "category": "Limpeza e organização",
+      "cnae": "8121400",
+      "neighborhood": "Pioneiro",
+      "imageUrl": "/demo/people/women-3.jpg",
+      "portfolioUrl": "/demo/portfolio/cleaning.jpg",
+      "description": "Cadastro fictício independente administrado por Kelly Maciel, em Pioneiro, Barcarena. Limpeza de salas e escritórios pequenos, com horário combinado para respeitar a rotina de trabalho do local. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Kelly Maciel",
+          "gender": "feminino",
+          "title": "Profissional de limpeza",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-3.jpg",
+          "biography": "Kelly Maciel é a profissional e responsável por este negócio fictício de limpeza e organização, em Pioneiro, Barcarena. Limpeza de salas e escritórios pequenos, com horário combinado para respeitar a rotina de trabalho do local. Perfil de demonstração e foto ilustrativa.",
+          "service": "Limpeza de pequeno escritório",
+          "price": 140
+        }
+      ]
+    },
+    {
+      "number": 34,
+      "manager": "Letícia Fonseca",
+      "name": "Letícia Cuidado com a Casa",
+      "category": "Limpeza e organização",
+      "cnae": "8121400",
+      "neighborhood": "Vila do Conde",
+      "imageUrl": "/demo/people/women-4.jpg",
+      "portfolioUrl": "/demo/portfolio/cleaning.jpg",
+      "description": "Cadastro fictício independente administrado por Letícia Fonseca, em Vila do Conde, Barcarena. Limpeza de cozinha e área de serviço, com atenção aos detalhes e definição prévia das tarefas do atendimento. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Letícia Fonseca",
+          "gender": "feminino",
+          "title": "Profissional de limpeza",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-4.jpg",
+          "biography": "Letícia Fonseca é a profissional e responsável por este negócio fictício de limpeza e organização, em Vila do Conde, Barcarena. Limpeza de cozinha e área de serviço, com atenção aos detalhes e definição prévia das tarefas do atendimento. Perfil de demonstração e foto ilustrativa.",
+          "service": "Limpeza de cozinha e área de serviço",
+          "price": 150
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "manager": "Márcia Neves",
+      "name": "Márcia Computadores",
+      "category": "Tecnologia e assistência",
+      "cnae": "9511800",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-5.jpg",
+      "portfolioUrl": "/demo/portfolio/technology.jpg",
+      "description": "Cadastro fictício independente administrado por Márcia Neves, em Centro, Barcarena. Diagnóstico de computadores e levantamento das necessidades de manutenção, com explicação das opções antes de reparos. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Márcia Neves",
+          "gender": "feminino",
+          "title": "Técnica de informática",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-5.jpg",
+          "biography": "Márcia Neves é a profissional e responsável por este negócio fictício de tecnologia e assistência, em Centro, Barcarena. Diagnóstico de computadores e levantamento das necessidades de manutenção, com explicação das opções antes de reparos. Perfil de demonstração e foto ilustrativa.",
+          "service": "Diagnóstico de computador de mesa",
+          "price": 80
+        }
+      ]
+    },
+    {
+      "number": 36,
+      "manager": "Natália Figueiredo",
+      "name": "Natália Notebook em Dia",
+      "category": "Tecnologia e assistência",
+      "cnae": "9511800",
+      "neighborhood": "Pioneiro",
+      "imageUrl": "/demo/people/women-6.jpg",
+      "portfolioUrl": "/demo/portfolio/technology.jpg",
+      "description": "Cadastro fictício independente administrado por Natália Figueiredo, em Pioneiro, Barcarena. Manutenção preventiva de notebooks, com avaliação do equipamento e descrição do serviço no pedido de atendimento. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Natália Figueiredo",
+          "gender": "feminino",
+          "title": "Técnica de informática",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-6.jpg",
+          "biography": "Natália Figueiredo é a profissional e responsável por este negócio fictício de tecnologia e assistência, em Pioneiro, Barcarena. Manutenção preventiva de notebooks, com avaliação do equipamento e descrição do serviço no pedido de atendimento. Perfil de demonstração e foto ilustrativa.",
+          "service": "Limpeza preventiva de notebook",
+          "price": 150
+        }
+      ]
+    },
+    {
+      "number": 37,
+      "manager": "Paula Siqueira",
+      "name": "Paula Assistência Digital",
+      "category": "Tecnologia e assistência",
+      "cnae": "9511800",
+      "neighborhood": "Vila do Conde",
+      "imageUrl": "/demo/people/women-7.jpg",
+      "portfolioUrl": "/demo/portfolio/technology.jpg",
+      "description": "Cadastro fictício independente administrado por Paula Siqueira, em Vila do Conde, Barcarena. Verificação de periféricos e identificação de falhas, com orientação sobre o atendimento e os materiais necessários. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Paula Siqueira",
+          "gender": "feminino",
+          "title": "Técnica de informática",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-7.jpg",
+          "biography": "Paula Siqueira é a profissional e responsável por este negócio fictício de tecnologia e assistência, em Vila do Conde, Barcarena. Verificação de periféricos e identificação de falhas, com orientação sobre o atendimento e os materiais necessários. Perfil de demonstração e foto ilustrativa.",
+          "service": "Avaliação de teclado e mouse",
+          "price": 65
+        }
+      ]
+    },
+    {
+      "number": 38,
+      "manager": "Quitéria Reis",
+      "name": "Quitéria PC Cuidado",
+      "category": "Tecnologia e assistência",
+      "cnae": "9511800",
+      "neighborhood": "Novo Horizonte",
+      "imageUrl": "/demo/people/women-8.jpg",
+      "portfolioUrl": "/demo/portfolio/technology.jpg",
+      "description": "Cadastro fictício independente administrado por Quitéria Reis, em Novo Horizonte, Barcarena. Revisão preventiva de computadores para uso doméstico e pequenos negócios, com organização do atendimento na agenda. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Quitéria Reis",
+          "gender": "feminino",
+          "title": "Técnica de informática",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-8.jpg",
+          "biography": "Quitéria Reis é a profissional e responsável por este negócio fictício de tecnologia e assistência, em Novo Horizonte, Barcarena. Revisão preventiva de computadores para uso doméstico e pequenos negócios, com organização do atendimento na agenda. Perfil de demonstração e foto ilustrativa.",
+          "service": "Revisão preventiva de computador",
+          "price": 120
+        }
+      ]
+    },
+    {
+      "number": 39,
+      "manager": "Rafaela Brito",
+      "name": "Rafaela Alvenaria",
+      "category": "Construção e reformas",
+      "cnae": "4399103",
+      "neighborhood": "Pioneiro",
+      "imageUrl": "/demo/people/women-9.jpg",
+      "portfolioUrl": "/demo/portfolio/maintenance.jpg",
+      "description": "Cadastro fictício independente administrado por Rafaela Brito, em Pioneiro, Barcarena. Pequenos reparos de alvenaria, com avaliação do local e definição de materiais e prazo antes do atendimento. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Rafaela Brito",
+          "gender": "feminino",
+          "title": "Pedreira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-9.jpg",
+          "biography": "Rafaela Brito é a profissional e responsável por este negócio fictício de construção e reformas, em Pioneiro, Barcarena. Pequenos reparos de alvenaria, com avaliação do local e definição de materiais e prazo antes do atendimento. Perfil de demonstração e foto ilustrativa.",
+          "service": "Reparo de pequeno trecho de parede",
+          "price": 210
+        }
+      ]
+    },
+    {
+      "number": 40,
+      "manager": "Simone Farias",
+      "name": "Simone Reformas do Lar",
+      "category": "Construção e reformas",
+      "cnae": "4399103",
+      "neighborhood": "Vila do Conde",
+      "imageUrl": "/demo/people/women-10.jpg",
+      "portfolioUrl": "/demo/portfolio/maintenance.jpg",
+      "description": "Cadastro fictício independente administrado por Simone Farias, em Vila do Conde, Barcarena. Reparos de reboco e acabamento de alvenaria, com planejamento do espaço e dos materiais necessários ao serviço. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Simone Farias",
+          "gender": "feminino",
+          "title": "Pedreira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-10.jpg",
+          "biography": "Simone Farias é a profissional e responsável por este negócio fictício de construção e reformas, em Vila do Conde, Barcarena. Reparos de reboco e acabamento de alvenaria, com planejamento do espaço e dos materiais necessários ao serviço. Perfil de demonstração e foto ilustrativa.",
+          "service": "Reparo de reboco em área pequena",
+          "price": 190
+        }
+      ]
+    },
+    {
+      "number": 41,
+      "manager": "Tatiane Coelho",
+      "name": "Tatiane Mãos à Obra",
+      "category": "Construção e reformas",
+      "cnae": "4399103",
+      "neighborhood": "Novo Horizonte",
+      "imageUrl": "/demo/people/women-11.jpg",
+      "portfolioUrl": "/demo/portfolio/maintenance.jpg",
+      "description": "Cadastro fictício independente administrado por Tatiane Coelho, em Novo Horizonte, Barcarena. Avaliação e planejamento de pequenos reparos em muros, com descrição das condições do local e dos passos do serviço. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Tatiane Coelho",
+          "gender": "feminino",
+          "title": "Pedreira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-11.jpg",
+          "biography": "Tatiane Coelho é a profissional e responsável por este negócio fictício de construção e reformas, em Novo Horizonte, Barcarena. Avaliação e planejamento de pequenos reparos em muros, com descrição das condições do local e dos passos do serviço. Perfil de demonstração e foto ilustrativa.",
+          "service": "Vistoria de reparos em muro residencial",
+          "price": 95
+        }
+      ]
+    },
+    {
+      "number": 42,
+      "manager": "Úrsula Pinheiro",
+      "name": "Úrsula Pequenas Obras",
+      "category": "Construção e reformas",
+      "cnae": "4399103",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-12.jpg",
+      "portfolioUrl": "/demo/portfolio/maintenance.jpg",
+      "description": "Cadastro fictício independente administrado por Úrsula Pinheiro, em Vila dos Cabanos, Barcarena. Atendimento para pequenas obras e reparos de alvenaria, com prioridades, materiais e disponibilidade combinados na agenda. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Úrsula Pinheiro",
+          "gender": "feminino",
+          "title": "Pedreira",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-12.jpg",
+          "biography": "Úrsula Pinheiro é a profissional e responsável por este negócio fictício de construção e reformas, em Vila dos Cabanos, Barcarena. Atendimento para pequenas obras e reparos de alvenaria, com prioridades, materiais e disponibilidade combinados na agenda. Perfil de demonstração e foto ilustrativa.",
+          "service": "Diária de pequenos reparos de alvenaria",
+          "price": 280
+        }
+      ]
+    },
+    {
+      "number": 43,
+      "manager": "Vanessa Rocha",
+      "name": "Vanessa Estética e Cuidado",
+      "category": "Cuidados pessoais",
+      "cnae": "9602502",
+      "neighborhood": "Vila do Conde",
+      "imageUrl": "/demo/people/women-13.jpg",
+      "portfolioUrl": "/demo/portfolio/beauty.jpg",
+      "description": "Cadastro fictício independente administrado por Vanessa Rocha, em Vila do Conde, Barcarena. Atendimento estético com cuidados faciais básicos, ambiente preparado e definição do serviço na conversa de agendamento. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Vanessa Rocha",
+          "gender": "feminino",
+          "title": "Esteticista",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-13.jpg",
+          "biography": "Vanessa Rocha é a profissional e responsável por este negócio fictício de cuidados pessoais, em Vila do Conde, Barcarena. Atendimento estético com cuidados faciais básicos, ambiente preparado e definição do serviço na conversa de agendamento. Perfil de demonstração e foto ilustrativa.",
+          "service": "Cuidados faciais superficiais",
+          "price": 95
+        }
+      ]
+    },
+    {
+      "number": 44,
+      "manager": "Aline Guimarães",
+      "name": "Aline Sobrancelhas",
+      "category": "Cuidados pessoais",
+      "cnae": "9602502",
+      "neighborhood": "Novo Horizonte",
+      "imageUrl": "/demo/people/women-14.jpg",
+      "portfolioUrl": "/demo/portfolio/beauty.jpg",
+      "description": "Cadastro fictício independente administrado por Aline Guimarães, em Novo Horizonte, Barcarena. Design de sobrancelhas com escolha do formato e organização do horário para um atendimento individual. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Aline Guimarães",
+          "gender": "feminino",
+          "title": "Designer de sobrancelhas",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-14.jpg",
+          "biography": "Aline Guimarães é a profissional e responsável por este negócio fictício de cuidados pessoais, em Novo Horizonte, Barcarena. Design de sobrancelhas com escolha do formato e organização do horário para um atendimento individual. Perfil de demonstração e foto ilustrativa.",
+          "service": "Design simples de sobrancelhas",
+          "price": 45
+        }
+      ]
+    },
+    {
+      "number": 45,
+      "manager": "Beatriz Mesquita",
+      "name": "Beatriz Momento de Cuidado",
+      "category": "Cuidados pessoais",
+      "cnae": "9602502",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-15.jpg",
+      "portfolioUrl": "/demo/portfolio/beauty.jpg",
+      "description": "Cadastro fictício independente administrado por Beatriz Mesquita, em Vila dos Cabanos, Barcarena. Cuidados estéticos e hidratação superficial das mãos, com apresentação das etapas do atendimento e combinação do horário. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Beatriz Mesquita",
+          "gender": "feminino",
+          "title": "Esteticista",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-15.jpg",
+          "biography": "Beatriz Mesquita é a profissional e responsável por este negócio fictício de cuidados pessoais, em Vila dos Cabanos, Barcarena. Cuidados estéticos e hidratação superficial das mãos, com apresentação das etapas do atendimento e combinação do horário. Perfil de demonstração e foto ilustrativa.",
+          "service": "Hidratação estética das mãos",
+          "price": 55
+        }
+      ]
+    },
+    {
+      "number": 46,
+      "manager": "Cláudia Rezende",
+      "name": "Cláudia Estética Natural",
+      "category": "Cuidados pessoais",
+      "cnae": "9602502",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-16.jpg",
+      "portfolioUrl": "/demo/portfolio/beauty.jpg",
+      "description": "Cadastro fictício independente administrado por Cláudia Rezende, em Centro, Barcarena. Cuidados estéticos faciais para a rotina de bem-estar, com atendimento individual e escolha prévia do serviço. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Cláudia Rezende",
+          "gender": "feminino",
+          "title": "Esteticista",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-16.jpg",
+          "biography": "Cláudia Rezende é a profissional e responsável por este negócio fictício de cuidados pessoais, em Centro, Barcarena. Cuidados estéticos faciais para a rotina de bem-estar, com atendimento individual e escolha prévia do serviço. Perfil de demonstração e foto ilustrativa.",
+          "service": "Sessão de cuidados estéticos faciais",
+          "price": 105
+        }
+      ]
+    },
+    {
+      "number": 47,
+      "manager": "Daniela Assunção",
+      "name": "Daniela Celebrações",
+      "category": "Eventos e decoração",
+      "cnae": "8230001",
+      "neighborhood": "Novo Horizonte",
+      "imageUrl": "/demo/people/women-17.jpg",
+      "portfolioUrl": "/demo/portfolio/garden.jpg",
+      "description": "Cadastro fictício independente administrado por Daniela Assunção, em Novo Horizonte, Barcarena. Planejamento de aniversários e pequenas festas, com organização das tarefas, fornecedores e horários da celebração. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Daniela Assunção",
+          "gender": "feminino",
+          "title": "Organizadora de eventos",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-17.jpg",
+          "biography": "Daniela Assunção é a profissional e responsável por este negócio fictício de eventos e decoração, em Novo Horizonte, Barcarena. Planejamento de aniversários e pequenas festas, com organização das tarefas, fornecedores e horários da celebração. Perfil de demonstração e foto ilustrativa.",
+          "service": "Planejamento de festa de aniversário",
+          "price": 250
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "manager": "Estela Viana",
+      "name": "Estela Receber Bem",
+      "category": "Eventos e decoração",
+      "cnae": "8230001",
+      "neighborhood": "Vila dos Cabanos",
+      "imageUrl": "/demo/people/women-18.jpg",
+      "portfolioUrl": "/demo/portfolio/garden.jpg",
+      "description": "Cadastro fictício independente administrado por Estela Viana, em Vila dos Cabanos, Barcarena. Coordenação de recepções e encontros, com roteiro do evento, organização dos horários e acompanhamento dos preparativos. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Estela Viana",
+          "gender": "feminino",
+          "title": "Organizadora de eventos",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-18.jpg",
+          "biography": "Estela Viana é a profissional e responsável por este negócio fictício de eventos e decoração, em Vila dos Cabanos, Barcarena. Coordenação de recepções e encontros, com roteiro do evento, organização dos horários e acompanhamento dos preparativos. Perfil de demonstração e foto ilustrativa.",
+          "service": "Coordenação de recepção por três horas",
+          "price": 230
+        }
+      ]
+    },
+    {
+      "number": 49,
+      "manager": "Flávia Santana",
+      "name": "Flávia Festas em Família",
+      "category": "Eventos e decoração",
+      "cnae": "8230001",
+      "neighborhood": "Centro",
+      "imageUrl": "/demo/people/women-19.jpg",
+      "portfolioUrl": "/demo/portfolio/garden.jpg",
+      "description": "Cadastro fictício independente administrado por Flávia Santana, em Centro, Barcarena. Organização de festas familiares, com definição de tema, prioridades e sequência das atividades da comemoração. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Flávia Santana",
+          "gender": "feminino",
+          "title": "Organizadora de eventos",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-19.jpg",
+          "biography": "Flávia Santana é a profissional e responsável por este negócio fictício de eventos e decoração, em Centro, Barcarena. Organização de festas familiares, com definição de tema, prioridades e sequência das atividades da comemoração. Perfil de demonstração e foto ilustrativa.",
+          "service": "Organização de pequena festa familiar",
+          "price": 280
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "manager": "Graça Albuquerque",
+      "name": "Graça Encontros e Eventos",
+      "category": "Eventos e decoração",
+      "cnae": "8230001",
+      "neighborhood": "Pioneiro",
+      "imageUrl": "/demo/people/women-20.jpg",
+      "portfolioUrl": "/demo/portfolio/garden.jpg",
+      "description": "Cadastro fictício independente administrado por Graça Albuquerque, em Pioneiro, Barcarena. Planejamento de pequenos encontros empresariais, com roteiro, apoio à organização e combinação das necessidades do evento. Perfil, serviços, preços e portfólio são exemplos de demonstração; fotografia ilustrativa.",
+      "staff": [
+        {
+          "name": "Graça Albuquerque",
+          "gender": "feminino",
+          "title": "Organizadora de eventos",
+          "relationship": "Responsável pelo negócio",
+          "imageUrl": "/demo/people/women-20.jpg",
+          "biography": "Graça Albuquerque é a profissional e responsável por este negócio fictício de eventos e decoração, em Pioneiro, Barcarena. Planejamento de pequenos encontros empresariais, com roteiro, apoio à organização e combinação das necessidades do evento. Perfil de demonstração e foto ilustrativa.",
+          "service": "Planejamento de encontro empresarial",
+          "price": 320
         }
       ]
     }

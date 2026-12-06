@@ -3,7 +3,7 @@ WORKDIR /frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
-ARG VITE_APP_VERSION=3.0.1
+ARG VITE_APP_VERSION=3.1.0
 ARG VITE_APP_ENVIRONMENT=Testes
 ENV VITE_APP_VERSION=$VITE_APP_VERSION
 ENV VITE_APP_ENVIRONMENT=$VITE_APP_ENVIRONMENT

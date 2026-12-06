@@ -49,6 +49,7 @@ public class CustomerOrder {
 
  public Guid Id {get;set;}=Guid.NewGuid();public Guid BuyerId {get;set;}public Guid CompanyId {get;set;}
  public string Status {get;set;}="pending";public string PaymentMethod {get;set;}="offline";
+ public string DemoPaymentMethod {get;set;}="";
  public decimal Total {get;set;}public string ExternalPaymentId {get;set;}="";
  public string PixCode {get;set;}=""; public string PixQrBase64 {get;set;}="";
  public DateTime CreatedAt {get;set;}=DateTime.UtcNow;public DateTime? PaidAt {get;set;}
@@ -109,6 +110,7 @@ public class AppDb(DbContextOptions<AppDb> options,IConfiguration configuration,
   b.Entity<CustomerFavorite>().HasIndex(x=>new{x.UserId,x.CompanyId}).IsUnique();
   b.Entity<Listing>().Property(x=>x.Price).HasPrecision(14,2);b.Entity<Listing>().HasIndex(x=>x.CompanyId);
   b.Entity<CustomerOrder>().Property(x=>x.Total).HasPrecision(14,2);b.Entity<CustomerOrder>().HasIndex(x=>x.BuyerId);
+  b.Entity<CustomerOrder>().Property(x=>x.DemoPaymentMethod).HasMaxLength(32);
   b.Entity<OrderLine>().Property(x=>x.UnitPrice).HasPrecision(14,2);
   b.Entity<CustomerOrder>().HasMany(x=>x.Lines).WithOne().HasForeignKey(x=>x.CustomerOrderId).OnDelete(DeleteBehavior.Cascade);
   b.Entity<Conversation>().HasIndex(x=>new{x.CompanyId,x.CustomerId}).IsUnique();

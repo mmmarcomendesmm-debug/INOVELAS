@@ -28,7 +28,8 @@ public static class V3Schema {
    ("Staff","Gender","varchar(32) NOT NULL DEFAULT 'nao_informado'"),("Staff","ImageUrl","varchar(2048) NOT NULL DEFAULT ''"),("Staff","Biography","varchar(4000) NOT NULL DEFAULT ''"),
    ("Orders","IsDemo","tinyint(1) NOT NULL DEFAULT 0"),("Orders","PaymentReceiptId","char(36) CHARACTER SET ascii COLLATE ascii_general_ci NULL"),
    ("Orders","PaymentReceiptName","varchar(255) NOT NULL DEFAULT ''"),("Orders","PaymentReceiptContentType","varchar(128) NOT NULL DEFAULT ''"),
-   ("Orders","PaymentReceiptUploadedAt","datetime(6) NULL"),("Orders","PaymentEvidenceStatus","varchar(24) NOT NULL DEFAULT 'none'")
+   ("Orders","PaymentReceiptUploadedAt","datetime(6) NULL"),("Orders","PaymentEvidenceStatus","varchar(24) NOT NULL DEFAULT 'none'"),
+   ("Orders","DemoPaymentMethod","varchar(32) NOT NULL DEFAULT ''")
   };
   foreach(var column in columns) {
    var exists=await db.Database.SqlQueryRaw<long>("SELECT COUNT(*) AS `Value` FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME={0} AND COLUMN_NAME={1}",column.Table,column.Name).SingleAsync();

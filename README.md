@@ -1,12 +1,12 @@
-# INOV ELAS — plataforma integral React + ASP.NET Core 8 + MySQL
+# INOV ELAS V3.1.0 — React + ASP.NET Core 8 + MySQL
 
-## Código atual: V3.0.1 para demonstração
+## Código atual: V3.1.0 para demonstração
 
-A V3 acrescenta 21 acessos demonstrativos, dez negócios gerenciados por mulheres, cinquenta profissionais com fotos ilustrativas, cinquenta ofertas e portfólios, gestão de equipes e familiares, uploads de vídeo e comprovantes privados. Consulte o [manual completo de demonstração](docs/GUIA_DEMONSTRACAO_V3.md), com todos os logins e o roteiro de contratação.
+A V3.1 oferece 61 acessos demonstrativos, cinquenta negócios independentes gerenciados por mulheres, distribuídos em dez categorias com cinco negócios cada, noventa profissionais, noventa ofertas e noventa itens de portfólio. A contratação permite escolher Pix de demonstração, cartão no atendimento, dinheiro ou pagamento a combinar; o Pix de demonstração gera QR Code e código de teste locais, sem cobrança bancária. Consulte o [manual completo de demonstração](docs/GUIA_DEMONSTRACAO_V3.md), com todos os logins e o roteiro de contratação.
 
-**Publicação e verificação:** a V3.0.1 passou por execução local completa em 05/12/2026, com MySQL 8.0.46, API .NET e frontend real: 21 acessos, contratação, mensagens, agenda, comprovantes privados, confirmação, concorrência de horários e uploads JPG/MP4. O navegador percorreu os três perfis sem erros de execução. Consulte o [registro de validação](docs/VERIFICACAO_V3_0_1.md). A publicação desta revisão no Railway aguarda confirmação; a última versão confirmada no endereço de testes permanece V2.0.1. Confira `/api/health` após o deploy antes de considerar os novos acessos disponíveis no servidor.
+**Verificação e versão publicada:** a validação desta revisão está descrita em [VERIFICACAO_V3_1.md](docs/VERIFICACAO_V3_1.md). O endpoint `/api/health` identifica a versão e o commit efetivamente servidos no endereço de testes. A versão anterior que estava no servidor era a V2.0.1, sem o conjunto demonstrativo; ter os cadastros no repositório não os tornava disponíveis no aplicativo. A revisão V3.1 corrige a base, o checkout e a publicação da demonstração. O [registro V3.0.1](docs/VERIFICACAO_V3_0_1.md) permanece como histórico da validação local anterior.
 
-A demonstração é habilitada por `App__Environment=testes` ou `Demo__Enabled=true`. O seed é versionado e não sobrescreve os registros existentes. As contas de teste usam senha igual ao login: `admin`, `prestadora1` a `prestadora10` e `usuario1` a `usuario10`. Mesmo `admin/admin` só administra os dados fictícios. O administrador original permanece separado. Ao desabilitar a demonstração, seus registros deixam de aparecer e seus logins deixam de funcionar.
+A demonstração é habilitada por `App__Environment=testes` ou `Demo__Enabled=true`. O seed é versionado e não sobrescreve os registros existentes. As contas de teste usam senha igual ao login: `admin`, `prestadora1` a `prestadora50` e `usuario1` a `usuario10`. Mesmo `admin/admin` só administra os dados fictícios. O administrador original permanece separado. Ao desabilitar a demonstração, seus registros deixam de aparecer e seus logins deixam de funcionar.
 
 O pagamento demonstrativo não movimenta dinheiro: o cliente simula ou anexa um comprovante, que permanece aguardando conferência até a responsável confirmar. O aceite do horário é uma ação separada. Comprovantes ficam fora da pasta pública e exigem autenticação e autorização do pedido para download. Fotos aceitam até 5 MiB, vídeos MP4/WebM até 30 MiB e comprovantes PDF/JPG/PNG/WebP até 5 MiB.
 
@@ -123,7 +123,7 @@ A V2 foi feita tendo como referência o repositório `mmmarcomendesmm-debug/INOV
 - Modal de contratação por etapas (serviço/produto → data/horário no caso de serviço → pagamento → recibo), pedido e agendamento criados **na mesma transação** em `/api/checkout`.
 - Agenda mensal dinâmica para as duas partes; prestadora confirma/recusa/inicia/conclui; cliente pode cancelar **solicitação ainda não confirmada e não paga**. Lista de horários ocupados contém apenas agendamentos confirmados, sem expor clientes.
 - As conversas exibem o nome da empresa/cliente e a última mensagem. Painel de prestadora inclui consulta às avaliações reais.
-- Na entrega V2.0, a API de saúde retornava `version: "2.0.0"`. O código atual V3 retorna `version: "3.0.1"`; a resposta do servidor depende da versão publicada.
+- Na entrega V2.0, a API de saúde retornava `version: "2.0.0"`. O código atual V3.1 retorna `version: "3.1.0"`; a resposta do servidor depende da versão publicada.
 
 **Documentação de aceitação e limitações:** `docs/GUIA_DE_HOMOLOGACAO_ATE_03_DE_DEZEMBRO.md`.
 
